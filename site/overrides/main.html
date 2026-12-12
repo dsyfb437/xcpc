@@ -18,6 +18,8 @@
 {% block styles %}
   <link rel="stylesheet" href="{{ handbook_css | url }}">
   <link rel="preload" href="{{ handbook_js | url }}" as="script">
+  {# Start fetching the small route list before the JS bundle initializes. #}
+  <link rel="prefetch" href="{{ 'sitemap.xml' | url }}">
   {% include "partials/icons.html" %}
 {% endblock %}
 {% block scripts %}
