@@ -26,7 +26,7 @@ for(int rep=0;rep<1200;rep++){
     assert(list.size()==v.size());
     if(!v.empty()){int pos=pick(0,v.size()-1);assert(list.at(pos)==v[pos]);}
 }
-Fenwick2D ft(5,{{0,1},{2,3},{4,5}});ft.add(0,1,7);ft.add(2,3,-2);ft.add(4,5,10);
+OfflineFenwick2D ft(5,{{0,1},{2,3},{4,5}});ft.add(0,1,7);ft.add(2,3,-2);ft.add(4,5,10);
 assert(ft.sum(0,1,4,5)==5&&ft.sum(2,3,5,6)==8);
 PairingHeap ph;int pos=ph.push(20);ph.push(10);ph.decrease(pos,3);
 assert(ph.top()==3);ph.pop();assert(ph.top()==10);ph.pop();assert(ph.empty());

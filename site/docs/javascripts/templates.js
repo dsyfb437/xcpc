@@ -54,6 +54,43 @@ let codeObserver;
     }
     notice(b,'已复制');
   }
+
+  function completeCode(part,fast){
+    if(!part)return cppFrame;
+    const frame=fast?cppFrame.replace('cin >> T;', 'in.read(T);'):cppFrame;
+    const io=fast?'\nFastInput in;\nFastOutput out;\n':'';
+    return frame.replace('void solve() {}',()=>part+io+'\nvoid solve() {}');
+  }
+  function resetNotice(b){
+    clearTimeout(flash.get(b));
+    if(b.dataset.label)b.textContent=b.dataset.label;
+  }
+
+  let sources;
+  function loadSources(){
+    if(!sources) sources=fetch(url(sourceURL)).then(async res=>{
+      if(!res.ok)throw new Error('Cannot load source index');
+      const {code,notes}=await res.json();
+      if(!list.every(item=>typeof code[item.slug]==='string'))
+        throw new Error('Incomplete source index');
+      for(const item of list)item.full+=' '+norm(code[item.slug]+' '+(notes[item.slug]||''));
+      return code;
+    }).catch(e=>{sources=null;throw e});
+    return sources;
+  }
+
+  async function openKit(panel){
+    try {
+      const {mountKit}=await import(url(kitURL));
+      if(panel.isConnected)mountKit(panel,{list,url,read,save,includedBy,copy,completeCode,norm,resetNotice,loadSources});
+    } catch {
+      const retry=document.createElement('a');
+      retry.href=location.href;
+      retry.textContent='刷新页面重试';
+      retry.onclick=e=>{e.preventDefault();location.reload()};
+      panel.querySelector('#kit-note').replaceChildren('组合工具加载失败。',retry);
+    }
+  }
   function mountPage(){
     const article = one('article');
     if(!article || article.dataset.handbook) return;
@@ -61,6 +98,8 @@ let codeObserver;
     const path = location.pathname.replace(/index\.html$/, '');
     const here = list.find(item => base.pathname + item.file === path);
     if(here) remember(here.file);
+    const panel=article.querySelector('#kit');
+    if(panel)openKit(panel);
     refresh();
     if(one('#copy-frame'))one('#copy-frame').onclick=e=>copy(cppFrame,e.currentTarget);
     for(const bar of document.querySelectorAll('.tools')){
@@ -72,9 +111,16 @@ let codeObserver;
       button.onclick=()=>{copy(part(),button);if(file)remember(file)};
       const whole=bar.querySelector('.copy-full');
       if(whole)whole.onclick=()=>{
-        copy(cppFrame.replace('void solve() {}',()=>part()+'\nvoid solve() {}'),whole);
+        copy(completeCode(part(),bar.dataset.key==='fast-io'),whole);
         if(file)remember(file);
       };
+      if(whole){
+        const add=document.createElement('a');
+        add.className='add-part';
+        add.href=url('combine/#'+bar.dataset.key);
+        add.textContent='组合复制';
+        whole.after(add);
+      }
       const sourceLink=document.createElement('button');
       sourceLink.type='button';sourceLink.className='copy-source';
       sourceLink.textContent='复制来源链接';
@@ -111,10 +157,7 @@ let codeObserver;
       if (sourceState !== 'idle') return;
       sourceState = 'loading';
       try {
-        const res = await fetch(url(sourceURL));
-        if (!res.ok) throw new Error('Cannot load source index');
-        const bodies = await res.json();
-        for (const item of list) item.full += ' ' + norm(bodies[item.slug] || '');
+        await loadSources();
         sourceState = 'ready';
         if (flag.checked && input.value.trim()) {
           const selected=matches.children[active]?.firstElementChild?.href;
@@ -173,6 +216,11 @@ let codeObserver;
     input.addEventListener('focus',open);input.oninput=draw;
     input.closest('form').onsubmit=e=>e.preventDefault();
     input.closest('form').onreset=()=>{input.value='';draw();input.focus()};
+    // Material clicks the toggle 125 ms after navigation. document$ already
+    // closed the old search, so don't dismiss one just opened on the new page.
+    flag.addEventListener('click',e=>{
+      if(!e.isTrusted&&!flag.checked)e.preventDefault();
+    });
     flag.addEventListener('change',()=>flag.checked?open():close());
     window.addEventListener('pagehide',close);
     window.document$.subscribe(() => {
@@ -180,10 +228,11 @@ let codeObserver;
       mountPage();
     });
     document.addEventListener('keydown',e=>{
-      if(e.isComposing||fallback.open)return;
+      const shortcut=(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k';
+      if(e.isComposing||fallback.open||(e.target.id==='kit-query'&&!shortcut))return;
       if(e.key==='Escape'&&flag.checked){
         e.stopImmediatePropagation();e.preventDefault();close();
-      }else if(!flag.checked&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){
+      }else if(!flag.checked&&(e.key==='/'||shortcut)){
         e.stopImmediatePropagation();e.preventDefault();open();
       }else if(flag.checked&&matches.children.length&&e.target===input){
         if(e.key==='Enter'){e.preventDefault();matches.children[active].firstElementChild.click()}

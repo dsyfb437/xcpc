@@ -10,6 +10,14 @@
 --8<-- "03-graphs/01-shortest/01-dijkstra.hpp"
 ~~~~
 
+### 0-1 BFS {#zero-one-bfs}
+
+<div class="tools" data-key="zero-one-bfs"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/zero-one-bfs/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "03-graphs/01-shortest/07-zero-one-bfs.hpp"
+~~~~
+
 ### 差分约束 {#difference-constraints}
 
 <div class="tools" data-key="difference-constraints"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/difference-constraints/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
@@ -198,6 +206,14 @@
 
 ~~~~cpp
 --8<-- "03-graphs/04-matching/01-hopcroft-karp.hpp"
+~~~~
+
+### 二分图判定与染色 {#bipartite}
+
+<div class="tools" data-key="bipartite"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/bipartite/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "03-graphs/04-matching/06-bipartite.hpp"
 ~~~~
 
 ### 二分图最大权完美匹配（KM） {#km}

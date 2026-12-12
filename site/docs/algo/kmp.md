@@ -22,6 +22,6 @@ vector&lt;int&gt; pos = kmp_match(text, p);  // p 出现的所有起点</code></
 <div class="notes">按字节比较；kmp_match 遇到空模式时返回空数组。
 
 pi[i] 是 s[0..i] 最长的相等真前后缀长度，pi[0] = 0。
-match 返回 pattern 在 text 中所有出现的起始下标。</div>
+kmp_match 返回 pattern 在 text 中所有出现的起始下标。</div>
 
 <a class="raw" href="../../snippets/10-strings/01-matching/01-kmp.hpp" download>下载原始源码</a>

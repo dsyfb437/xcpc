@@ -60,6 +60,14 @@
 --8<-- "01-basics/05-prefix-sum.hpp"
 ~~~~
 
+## 二维前缀和与二维差分 {#grid-sums}
+
+<div class="tools" data-key="grid-sums"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/grid-sums/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "01-basics/14-grid-sums.hpp"
+~~~~
+
 <span class="old-anchor" id="_7"></span>
 
 ## 归并排序 / 逆序对 {#merge-sort}
@@ -92,6 +100,14 @@
 
 ~~~~cpp
 --8<-- "01-basics/09-divide-conquer.hpp"
+~~~~
+
+## 最大子段和与端点 {#kadane}
+
+<div class="tools" data-key="kadane"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/kadane/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "01-basics/15-kadane.hpp"
 ~~~~
 
 ## 贪心（区间调度） {#greedy}

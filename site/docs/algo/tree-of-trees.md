@@ -14,7 +14,9 @@
 
 ## 调用方式 {#note-0}
 
-<div><code class="sample">Fenwick2D t(nx,points); t.add(x,y,delta); t.sum(x1,y1,x2,y2) 查矩形和。</code></div>
+<div><code class="sample">OfflineFenwick2D t(nx, points);
+t.add(x, y, delta);
+ll s = t.sum(x1, y1, x2, y2);</code></div>
 
 ## 注意事项 {#note-1}
 

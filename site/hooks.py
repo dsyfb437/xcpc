@@ -11,6 +11,13 @@ from mkdocs.structure.files import File
 
 SITE = Path(__file__).resolve().parent
 FRAGMENTS = SITE / ".cache" / "fragments"
+# MkDocs loads hooks by file path, including when launched from another directory.
+sys.path.insert(0, str(SITE))
+try:
+    from programs import INCLUDED_BY, complete, fast_multi
+finally:
+    sys.path.pop(0)
+
 COMMON = {
     "#pragma once", "#include <bits/stdc++.h>", "using namespace std;",
     "using ll = long long;", "using ull = unsigned long long;",
@@ -34,11 +41,18 @@ def fragment(source, slug):
     return code + "\n"
 
 
+def asset(files, config, name, suffix, contents):
+    key = hashlib.sha256(contents.encode()).hexdigest()[:12]
+    url = f"javascripts/{name}-{key}.{suffix}"
+    files.append(File.generated(config, url, content=contents))
+    return url
+
+
 def on_files(files, config, **kwargs):
     rows = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
     catalog = []
     frame = None
-    bodies = {}
+    bodies, notes = {}, {}
     for slug, title, chapter, aliases, path, expected in rows:
         source = SITE / "cpp17" / path
         if not source.is_file():
@@ -49,10 +63,13 @@ def on_files(files, config, **kwargs):
             frame = code
         if frame is None:
             raise ValueError("Place the submission template first")
-        full = code if slug == "template" else frame.replace("void solve() {}", code + "\nvoid solve() {}")
+        full = complete(frame, "" if slug == "template" else code, slug == "fast-io")
         if hashlib.sha256(full.encode()).hexdigest() != expected:
             raise ValueError(f"Source differs from the tested program for {slug}")
-        bodies[slug] = raw
+        bodies[slug] = code
+        comment = re.match(r"^/\*\*(.*?)\*/", raw, flags=re.S)
+        if comment:
+            notes[slug] = comment[1]
         out = FRAGMENTS / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(code, encoding="utf-8")
@@ -62,11 +79,18 @@ def on_files(files, config, **kwargs):
     if frame is None:
         raise ValueError("Missing submission template")
     data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
-    contents = json.dumps(bodies, ensure_ascii=False, separators=(",", ":"))
-    key = hashlib.sha256(contents.encode()).hexdigest()[:12]
-    url = f"javascripts/source-{key}.json"
-    files.append(File.generated(config, url, content=contents))
-    script = f"const sourceURL = {json.dumps(url)};\nconst catalog = {data};\nconst cppFrame = {json.dumps(frame)};\n"
+    files.append(File.generated(config, "fast-multi.cpp", content=fast_multi(bodies)))
+    contents = json.dumps({"code": bodies, "notes": notes}, ensure_ascii=False, separators=(",", ":"))
+    source_url = asset(files, config, "source", "json", contents)
+    module = files.get_file_from_path("javascripts/combine.js").content_string
+    kit_url = asset(files, config, "combine", "js", module)
+    script = (
+        f"const sourceURL = {json.dumps(source_url)};\n"
+        f"const kitURL = {json.dumps(kit_url)};\n"
+        f"const catalog = {data};\n"
+        f"const cppFrame = {json.dumps(frame)};\n"
+        f"const includedBy = {json.dumps(INCLUDED_BY)};\n"
+    )
     files.append(File.generated(config, "javascripts/catalog.js", content=script))
     return files
 

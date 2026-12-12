@@ -420,6 +420,14 @@
 --8<-- "05-number-theory/06-linear-algebra/03-gauss.hpp"
 ~~~~
 
+### 异或高斯消元 {#xor-gauss}
+
+<div class="tools" data-key="xor-gauss"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/xor-gauss/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "05-number-theory/06-linear-algebra/08-xor-gauss.hpp"
+~~~~
+
 ### 单纯形法（两阶段） {#simplex}
 
 <div class="tools" data-key="simplex"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/simplex/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>

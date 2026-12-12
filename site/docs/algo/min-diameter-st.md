@@ -1,6 +1,6 @@
 # 带权最小直径生成树
 
-<p>复杂度 O(n^3 + mn log n)　·　点和边编号 0-based</p>
+<p>复杂度 O(n(n + m log(m+2)) + mn log(n+1))　·　点和边编号 0-based</p>
 
 ## 模板代码 {#implementation}
 
@@ -22,6 +22,6 @@
 
 ## 思路 {#note-2}
 
-<div class="notes">树的中心可以在边内。Floyd 后逐边扫描距离函数的转折点，找最小的最大距离，再从该点建最短路树。</div>
+<div class="notes">树的中心可以在边内。从每个点跑 Dijkstra，逐边扫描距离函数的转折点，找最小的最大距离，再从该点建最短路树。</div>
 
 <a class="raw" href="../../snippets/03-graphs/02-spanning-tree/05-min-diameter-st.hpp" download>下载原始源码</a>

@@ -14,14 +14,18 @@
 
 ## 调用方式 {#note-0}
 
-<div><code class="sample">FastInput in;
+<div><code class="sample">// 只复制模板时需在 solve 前声明，完整程序已包含这两行
+FastInput in;
 FastOutput out;
+
+// solve 内，每组读写一个整数
 long long x;
-while (in.read(x)) out.write(x);</code></div>
+in.read(x);
+out.write(x);</code></div>
 
 ## 使用提示 {#note-1}
 
-<div class="notes tip">同一输入流只用一种读法，尤其注意多测时 main 里的 cin &gt;&gt; T。</div>
+<div class="notes tip">「复制完整程序」会在全局建好 in、out，多测也用 in.read(T)。只复制片段时请自行声明对象。</div>
 
 ## 注意事项 {#note-2}
 
@@ -30,5 +34,7 @@ while (in.read(x)) out.write(x);</code></div>
 ## 思路 {#note-3}
 
 <div class="notes">用 fread 和 fwrite 成块读写。read 返回 false 表示读完或遇到不合法的整数。</div>
+
+<a class="raw" href="../../fast-multi.cpp" download>下载快读多测框架</a>
 
 <a class="raw" href="../../snippets/13-optimization/01-fast-io.hpp" download>下载原始源码</a>

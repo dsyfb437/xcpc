@@ -1,0 +1,7 @@
+{# A plain link keeps the original header without requests for stars and releases. #}
+<a class="md-source" href="{{ config.repo_url }}" title="{{ lang.t('source') }}">
+  <div class="md-source__icon md-icon">
+    {% include ".icons/" ~ (config.theme.icon.repo or "fontawesome/brands/git-alt") ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">{{ config.repo_name }}</div>
+</a>

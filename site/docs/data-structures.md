@@ -98,6 +98,14 @@
 --8<-- "08-data-structures/01-basic/12-rollback-dsu.hpp"
 ~~~~
 
+### 可删除 01-Trie {#xor-trie}
+
+<div class="tools" data-key="xor-trie"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/xor-trie/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "08-data-structures/01-basic/13-xor-trie.hpp"
+~~~~
+
 ## 线段树与区间查询
 
 ### 线段树（区间加、区间和） {#segment-tree}
@@ -170,6 +178,14 @@
 
 ~~~~cpp
 --8<-- "08-data-structures/02-segment-tree/09-affine.hpp"
+~~~~
+
+### 线段树分治与离线动态连通性 {#time-connectivity}
+
+<div class="tools" data-key="time-connectivity"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/time-connectivity/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "08-data-structures/02-segment-tree/10-time-connectivity.hpp"
 ~~~~
 
 ## 平衡树

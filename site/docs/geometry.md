@@ -64,6 +64,14 @@
 --8<-- "06-geometry/08-segment-intersection.hpp"
 ~~~~
 
+## 多边形面积与点包含 {#polygon}
+
+<div class="tools" data-key="polygon"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/polygon/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "06-geometry/17-polygon.hpp"
+~~~~
+
 ## 矩形面积并（扫描线） {#scanline}
 
 <div class="tools" data-key="scanline"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/scanline/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>

@@ -42,3 +42,28 @@
 
 
 .old-anchor {display:block; height:0; scroll-margin-top:5rem}
+
+.md-typeset #kit {margin-bottom:1rem}
+#kit :is(button, input){font:inherit;font-size:.77rem}
+#kit :is(button,a){cursor:pointer}
+#kit button:disabled{cursor:default;opacity:.42}
+#kit-picked,.kit-actions{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap}
+#kit-picked span{display:inline-flex;align-items:center;padding:.04rem 0 .04rem .44rem;background:var(--md-code-bg-color);border-radius:.15rem;font-size:.75rem}
+#kit-picked button{padding:.12rem .38rem;color:var(--md-default-fg-color--light)}
+#kit-picked button:hover{color:var(--md-accent-fg-color)}
+#kit-note {font-size:.73rem;color:var(--md-default-fg-color--light);margin:.5rem 0}
+.kit-actions button {border:1px solid var(--md-typeset-a-color);color:var(--md-typeset-a-color);padding:.15rem .6rem;border-radius:.12rem}
+.kit-actions #kit-part {background:var(--md-typeset-a-color);color:var(--md-default-bg-color)}
+.kit-actions #kit-clear {border:0;color:var(--md-default-fg-color--light)}
+#kit .kit-actions button:not(:disabled):hover {background:var(--md-accent-fg-color);color:var(--md-default-bg-color);border-color:transparent}
+#kit-query{display:block;background:var(--md-code-bg-color);padding:.36rem .55rem;border-radius:.16rem;border:1px solid var(--md-default-fg-color--lightest);margin:.8rem 0 .42rem;width:100%;color:var(--md-default-fg-color)}
+#kit-query:focus{border-color:var(--md-accent-fg-color)}
+#kit-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));align-content:start;max-height:min(53vh,26rem);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-bottom:1px solid var(--md-default-fg-color--lightest)}
+#kit-items button {color:var(--md-default-fg-color);display:flex;align-items:center;padding:.34rem .45rem;text-align:left;justify-content:space-between;gap:.3rem;border-bottom:1px solid var(--md-default-fg-color--lightest)}
+#kit-items small {color:var(--md-default-fg-color--light);white-space:nowrap;font-size:.61rem}
+#kit-items button:is(:hover,[aria-pressed="true"]){background:var(--md-code-bg-color);color:var(--md-typeset-a-color)}
+#kit-preview{max-height:49vh}
+#kit details[hidden]{display:none}
+#kit summary{cursor:pointer}
+#kit-note button{color:var(--md-typeset-a-color);text-decoration:underline}
+#kit :is(button,input):focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:-2px}

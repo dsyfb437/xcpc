@@ -10,8 +10,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from programs import INCLUDED_BY, PLACEHOLDER, combine, fast_multi
+
 BASE = Path(__file__).resolve().parent
-PLACEHOLDER = "void solve() {}"
 BLOCK = re.compile(
     r'<div class="tools" data-key="([^"]+)">.*?</div>\s*'
     r'<div class="language-cpp highlight"><pre>.*?<code(?: [^>]*)?>(.*?)</code>',
@@ -32,19 +33,39 @@ def rendered(site):
     if len(hashes) != len(rows) or pages != hashes.keys():
         raise ValueError("Catalog and generated pages disagree")
     code = {}
-    for slug in pages:
+    for slug, _, _, _, path, _ in rows:
         [(key, part)] = blocks(site / "algo" / slug / "index.html")
         if key != slug:
             raise ValueError(f"Wrong copy target in {slug}")
+        source = BASE / "cpp17" / path
+        if not source.is_file():
+            source = BASE.parent / "src" / path
+        if (site / "snippets" / path).read_text(encoding="utf-8") != source.read_text(encoding="utf-8"):
+            raise ValueError(f"Source download changed for {slug}")
         code[slug] = part
-    frame = code["template"]
-    for key, part in code.items():
-        full = frame if key == "template" else frame.replace(PLACEHOLDER, part + "\n" + PLACEHOLDER)
+    for key in code:
+        full = combine(code, [key])
         if sha256(full.encode()).hexdigest() != hashes[key]:
             raise ValueError(f"Rendered program changed for {key}")
     chapters = [item for path in site.glob("*/index.html") for item in blocks(path)]
     if len(chapters) != len(code) or dict(chapters) != code:
         raise ValueError("Chapter and standalone code must match")
+    scripts = site / "javascripts"
+    [index] = scripts.glob("source-*.json")
+    [kit] = scripts.glob("combine-*.js")
+    [bundle] = scripts.glob("handbook.*.js")
+    js = bundle.read_text(encoding="utf-8")
+    for asset in (index, kit):
+        if f'"javascripts/{asset.name}"' not in js:
+            raise ValueError(f"Missing reference to {asset.name}")
+    if json.loads(index.read_text(encoding="utf-8"))["code"] != code:
+        raise ValueError("Combination index and rendered code disagree")
+    if (site / "fast-multi.cpp").read_text(encoding="utf-8") != fast_multi(code):
+        raise ValueError("Fast input download and copied program disagree")
+    for key, parents in INCLUDED_BY.items():
+        for parent in parents:
+            if combine(code, [key, parent]) != combine(code, [parent]):
+                raise ValueError(f"Duplicate fragment {key} in {parent}")
     return code
 
 
@@ -101,6 +122,26 @@ def run(site):
         header.write_text("#include_next <bits/stdc++.h>\n", encoding="utf-8")
         subprocess.run([*compiler, "-x", "c++-header", header, "-o", str(header) + ".gch"],
                        check=True, timeout=120)
+
+        # Exercise the complete program including fast input, dependency skipping
+        # and per-case state. Tests stay outside the code offered for copying.
+        integrated = combine(code, code).replace(PLACEHOLDER, """void solve() {
+    int n;
+    ll x;
+    assert(in.read(n) && in.read(x));
+    DSU d(n);
+    assert(d.cnt == n);
+    if (n > 1) assert(d.unite(1, n));
+    out.write(x);
+}""")
+        binary = temp / "combined"
+        subprocess.run([*compiler, "-DMULTI_TEST", "-x", "c++", "-", "-o", binary],
+                       input=integrated, text=True, check=True, timeout=150)
+        values = ["-9223372036854775808", "0", "9223372036854775807"]
+        data = "3\n" + "\n".join(f"{i+1} {v}" for i, v in enumerate(values))
+        result = subprocess.run([binary], input=data, capture_output=True, text=True, timeout=10, check=True)
+        if result.stdout != "\n".join(values) + "\n":
+            raise RuntimeError("Fast multi-case program returned unexpected data")
 
         def check(test):
             name, slugs, body = test

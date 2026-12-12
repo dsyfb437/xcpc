@@ -10,15 +10,17 @@
 --8<-- "04-network-flow/02-mcmf.hpp"
 ~~~~
 
-粘贴到[提交模板](template.md)的 <code>solve()</code> 前。用到的类型别名有 <code>ll</code>。
+粘贴到[提交模板](template.md)的 <code>solve()</code> 前。用到的类型别名有 <code>ll</code>、<code>ull</code>。
 
 ## 调用方式 {#note-0}
 
-<div><code class="sample">MCMF f(n); f.add_edge(u, v, cap, cost); f.flow(s, t) 返回本次新增的 {流量, 费用}。</code></div>
+<div><code class="sample">MCMF f(n);
+f.add_edge(u, v, cap, cost);
+auto [flow, cost_sum] = f.flow(s, t); // 本次新增的流量和费用</code></div>
 
 ## 注意事项 {#note-1}
 
-<div class="notes">s、t 必须不同，容量非负。允许负边，但不能有负费用环。流量和答案须放进 long long；距离和费用中间量用 __int128。</div>
+<div class="notes">s、t 必须不同，容量非负。允许负边，但不能有负费用环。流量和最终费用须放进 long long。最短路距离用 __int128，费用按 2^64 累加。</div>
 
 ## 思路 {#note-2}
 

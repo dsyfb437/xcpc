@@ -1,6 +1,6 @@
 # 并查集
 
-<p>复杂度 近似 O(1)　·　下标 1-based</p>
+<p>复杂度 均摊 O(α(n))　·　下标 1-based</p>
 
 ## 模板代码 {#implementation}
 

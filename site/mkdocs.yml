@@ -77,6 +77,7 @@ markdown_extensions:
 nav:
 - 首页:
   - 首页: index.md
+  - 组合复制: combine.md
   - 本地对拍: stress.md
   - 我的收藏: favorites.md
   - 最近浏览: recent.md
@@ -88,10 +89,12 @@ nav:
   - 三分: algo/ternary-search.md
   - 离散化: algo/discretization.md
   - 前缀和 / 差分: algo/prefix-sum.md
+  - 二维前缀和与二维差分: algo/grid-sums.md
   - 归并排序 / 逆序对: algo/merge-sort.md
   - 双指针 / 尺取: algo/two-pointers.md
   - 倍增: algo/binary-lifting.md
   - 递归与分治（最大子段和）: algo/divide-conquer.md
+  - 最大子段和与端点: algo/kadane.md
   - 贪心（区间调度）: algo/greedy.md
   - 构造（指定逆序对数的排列）: algo/construction.md
   - __int128 输入输出: algo/int128.md
@@ -111,6 +114,7 @@ nav:
     - 块状数组（区间加、计数）: algo/block-array.md
     - 带权并查集（差分约束）: algo/weighted-dsu.md
     - 可撤销并查集（回滚）: algo/rollback-dsu.md
+    - 可删除 01-Trie: algo/xor-trie.md
   - 线段树与区间查询:
     - 线段树（区间加、区间和）: algo/segment-tree.md
     - 离散李超树（最小值）: algo/li-chao.md
@@ -121,6 +125,7 @@ nav:
     - 划分树（静态区间第 k 小）: algo/dividing-tree.md
     - 动态锦标赛树（随时间变化的最大直线值）: algo/kinetic-tournament.md
     - 懒标记线段树（区间乘、加、赋值、求和）: algo/affine.md
+    - 线段树分治与离线动态连通性: algo/time-connectivity.md
   - 平衡树:
     - Splay 有序多重集: algo/splay.md
     - Treap 有序多重集: algo/treap.md
@@ -175,6 +180,7 @@ nav:
   - 图论模板: graphs.md
   - 最短路:
     - Dijkstra（堆优化）: algo/dijkstra.md
+    - 0-1 BFS: algo/zero-one-bfs.md
     - 差分约束: algo/difference-constraints.md
     - SPFA / 判负环: algo/spfa.md
     - Floyd 全源最短路: algo/floyd.md
@@ -201,6 +207,7 @@ nav:
     - 哈密顿路径与回路: algo/hamilton.md
   - 图匹配:
     - 二分图最大匹配（Hopcroft-Karp）: algo/hopcroft-karp.md
+    - 二分图判定与染色: algo/bipartite.md
     - 二分图最大权完美匹配（KM）: algo/km.md
     - 一般图最大匹配（带花树）: algo/blossom.md
     - 一般图最大权匹配（状压 DP）: algo/general-weight-matching.md
@@ -282,6 +289,7 @@ nav:
     - 矩阵快速幂: algo/matrix-pow.md
     - 线性基（异或）: algo/linear-basis.md
     - 高斯消元（实数）: algo/gauss.md
+    - 异或高斯消元: algo/xor-gauss.md
     - 单纯形法（两阶段）: algo/simplex.md
     - 行列式（模素数）: algo/determinant.md
     - 特征多项式（Hessenberg 消元）: algo/characteristic-poly.md
@@ -321,6 +329,7 @@ nav:
   - 凸多边形闵可夫斯基和: algo/minkowski.md
   - 圆与圆的交点、面积和公切线: algo/circle.md
   - 整数线段相交: algo/segment-intersection.md
+  - 多边形面积与点包含: algo/polygon.md
   - 矩形面积并（扫描线）: algo/scanline.md
   - 三维点、向量与平面: algo/3d-geometry.md
   - Pick 定理: algo/pick.md
