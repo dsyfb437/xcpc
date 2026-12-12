@@ -1,0 +1,27 @@
+# 图论计数（带标号连通图）
+
+<p>复杂度 O(n^2)，空间 O(n)　·　下标 0 到 n</p>
+
+## 模板代码 {#implementation}
+
+<div class="tools" data-key="graph-enumeration"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "05-number-theory/04-combinatorics/12-graph-enumeration.hpp"
+~~~~
+
+粘贴到[提交模板](template.md)的 <code>solve()</code> 前。用到的类型别名有 <code>ll</code>。
+
+## 调用方式 {#note-0}
+
+<div class="notes">connected_graph_counts(n, mod) 返回每个点数的连通简单无向图数量。</div>
+
+## 注意事项 {#note-1}
+
+<div class="notes">mod 为正 int，可为合数。这里把空图的连通图数记为 0。</div>
+
+## 思路 {#note-2}
+
+<div class="notes">从所有图中扣掉不连通图。按包含 1 号点的连通块大小分类，块外的边任意选。</div>
+
+<a class="raw" href="../../snippets/05-number-theory/04-combinatorics/12-graph-enumeration.hpp" download>下载原始源码</a>

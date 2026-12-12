@@ -1,6 +1,9 @@
 """Generate search data, copyable fragments and downloads from the same C++ sources."""
 import hashlib
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 import re
 
@@ -66,3 +69,13 @@ def on_files(files, config, **kwargs):
     script = f"const sourceURL = {json.dumps(url)};\nconst catalog = {data};\nconst cppFrame = {json.dumps(frame)};\n"
     files.append(File.generated(config, "javascripts/catalog.js", content=script))
     return files
+
+
+def on_post_build(config, **kwargs):
+    # Pages uploads only after the strict MkDocs build has succeeded.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        subprocess.run(
+            [sys.executable, str(SITE / "verify.py"), config.site_dir],
+            cwd=SITE,
+            check=True,
+        )

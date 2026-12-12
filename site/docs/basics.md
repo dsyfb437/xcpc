@@ -86,6 +86,30 @@
 --8<-- "01-basics/08-binary-lifting.hpp"
 ~~~~
 
+## 递归与分治（最大子段和） {#divide-conquer}
+
+<div class="tools" data-key="divide-conquer"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/divide-conquer/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "01-basics/09-divide-conquer.hpp"
+~~~~
+
+## 贪心（区间调度） {#greedy}
+
+<div class="tools" data-key="greedy"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/greedy/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "01-basics/10-greedy.hpp"
+~~~~
+
+## 构造（指定逆序对数的排列） {#construction}
+
+<div class="tools" data-key="construction"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/construction/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "01-basics/11-construction.hpp"
+~~~~
+
 ## __int128 输入输出 {#int128}
 
 <div class="tools" data-key="int128"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/int128/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>

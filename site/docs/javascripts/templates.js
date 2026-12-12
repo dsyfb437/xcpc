@@ -174,3 +174,33 @@
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+// The entire plain text stays searchable and copyable before highlighting.
+(() => {
+  const blocks = document.querySelectorAll("code[data-ink]");
+  if (!blocks.length || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target: code, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(code);
+      const text = code.textContent;
+      const content = document.createDocumentFragment();
+      let offset = 0;
+      for (const run of code.dataset.ink.split(" ")) {
+        if (!run) continue;
+        const [skip, size, cls] = run.split(",");
+        const start = offset + Number(skip);
+        if (start > offset) content.append(text.slice(offset, start));
+        const span = document.createElement("span");
+        span.className = cls;
+        offset = start + Number(size);
+        span.textContent = text.slice(start, offset);
+        content.append(span);
+      }
+      content.append(text.slice(offset));
+      code.replaceChildren(content);
+      delete code.dataset.ink;
+    }
+  }, {rootMargin: "500px 0px"});
+  for (const code of blocks) observer.observe(code);
+})();

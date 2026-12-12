@@ -110,6 +110,30 @@
 --8<-- "07-polynomials/03-others/01-multipoint-eval.hpp"
 ~~~~
 
+### Berlekamp–Massey（最短线性递推） {#berlekamp-massey}
+
+<div class="tools" data-key="berlekamp-massey"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/berlekamp-massey/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "07-polynomials/03-others/02-berlekamp-massey.hpp"
+~~~~
+
+### 拉格朗日插值 {#lagrange}
+
+<div class="tools" data-key="lagrange"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/lagrange/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "07-polynomials/03-others/03-lagrange.hpp"
+~~~~
+
+### 线性递推第 n 项（Kitamasa） {#linear-recurrence}
+
+<div class="tools" data-key="linear-recurrence"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/linear-recurrence/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "07-polynomials/03-others/04-linear-recurrence.hpp"
+~~~~
+
 ### 符号化方法（SEQ 与 MSET） {#symbolic-method}
 
 <div class="tools" data-key="symbolic-method"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/symbolic-method/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>

@@ -34,6 +34,14 @@
 --8<-- "10-strings/01-matching/04-ac-automaton.hpp"
 ~~~~
 
+### Boyer–Moore 字符串匹配 {#bm}
+
+<div class="tools" data-key="bm"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/bm/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/01-matching/05-bm.hpp"
+~~~~
+
 ## 后缀结构
 
 ### 后缀数组（倍增）和 LCP {#suffix-array}
@@ -60,12 +68,44 @@
 --8<-- "10-strings/02-suffix/03-palindromic-tree.hpp"
 ~~~~
 
+### 后缀平衡树（在线前插） {#suffix-bst}
+
+<div class="tools" data-key="suffix-bst"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/suffix-bst/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/02-suffix/04-suffix-bst.hpp"
+~~~~
+
+### 广义后缀自动机（Trie 建 SAM） {#general-sam}
+
+<div class="tools" data-key="general-sam"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/general-sam/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/02-suffix/05-general-sam.hpp"
+~~~~
+
+### 后缀树（由 SA 和 LCP 建树） {#suffix-tree}
+
+<div class="tools" data-key="suffix-tree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/suffix-tree/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/02-suffix/06-suffix-tree.hpp"
+~~~~
+
 ### Lyndon 分解（Duval） {#lyndon}
 
 <div class="tools" data-key="lyndon"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/lyndon/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "10-strings/02-suffix/07-lyndon.hpp"
+~~~~
+
+### Main–Lorentz 相邻重复枚举 {#main-lorentz}
+
+<div class="tools" data-key="main-lorentz"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/main-lorentz/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/02-suffix/08-main-lorentz.hpp"
 ~~~~
 
 ### 最优原地后缀排序（SA-IS，借用输出的高位） {#sa-optimal-inplace}
@@ -100,4 +140,12 @@
 
 ~~~~cpp
 --8<-- "10-strings/03-trie-hash/03-trie.hpp"
+~~~~
+
+### 序列自动机（位置表） {#seq-automaton}
+
+<div class="tools" data-key="seq-automaton"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/seq-automaton/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "10-strings/03-trie-hash/04-seq-automaton.hpp"
 ~~~~

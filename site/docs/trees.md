@@ -56,6 +56,14 @@
 --8<-- "02-trees/06-path-intersection.hpp"
 ~~~~
 
+## 树上启发式合并（DSU on tree） {#dsu-on-tree}
+
+<div class="tools" data-key="dsu-on-tree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/dsu-on-tree/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/07-dsu-on-tree.hpp"
+~~~~
+
 ## 树上差分 {#tree-difference}
 
 <div class="tools" data-key="tree-difference"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-difference/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
@@ -70,6 +78,62 @@
 
 ~~~~cpp
 --8<-- "02-trees/09-auxiliary-tree.hpp"
+~~~~
+
+## 树哈希（有根树） {#tree-hash}
+
+<div class="tools" data-key="tree-hash"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-hash/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/10-tree-hash.hpp"
+~~~~
+
+## 长链剖分 {#long-chain-decomposition}
+
+<div class="tools" data-key="long-chain-decomposition"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/long-chain-decomposition/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/11-long-chain-decomposition.hpp"
+~~~~
+
+## 树的中心 {#tree-center}
+
+<div class="tools" data-key="tree-center"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-center/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/12-tree-center.hpp"
+~~~~
+
+## 树分块（王室联邦） {#tree-decomposition}
+
+<div class="tools" data-key="tree-decomposition"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-decomposition/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/13-tree-decomposition.hpp"
+~~~~
+
+## 动态点分治（最近标记点） {#dynamic-tree-divide}
+
+<div class="tools" data-key="dynamic-tree-divide"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/dynamic-tree-divide/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/14-dynamic-tree-divide.hpp"
+~~~~
+
+## AHU 树同构 {#tree-ahu}
+
+<div class="tools" data-key="tree-ahu"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-ahu/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/15-tree-ahu.hpp"
+~~~~
+
+## 树上随机游走（首次到达期望） {#tree-random-walk}
+
+<div class="tools" data-key="tree-random-walk"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><a href="../algo/tree-random-walk/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "02-trees/16-tree-random-walk.hpp"
 ~~~~
 
 ## 树剖 + 线段树（路径、子树加与求和） {#tree-path-sum}

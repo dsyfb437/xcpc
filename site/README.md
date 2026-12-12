@@ -4,7 +4,7 @@
 
 ## 本地预览
 
-在 `site/` 下运行 `uv run --locked mkdocs serve`。发布前运行 `uv run --locked mkdocs build --strict`。修改 `site/` 或 `src/` 并推送到 `main` 后，仓库中的 `.github/workflows/site.yml` 会更新 GitHub Pages。
+在 `site/` 下运行 `uv run --locked mkdocs serve`。发布前运行 `uv run --locked mkdocs build --strict`，再运行 `uv run --locked python verify.py`（需要 g++）。修改 `site/` 或 `src/` 并推送到 `main` 后，仓库中的 `.github/workflows/site.yml` 会更新 GitHub Pages。
 
 ## 维护模板
 
@@ -13,3 +13,9 @@
 - 构建时，`hooks.py` 从同一份源码生成下载文件、搜索索引和 `.cache/fragments/` 中的展示片段。算法片段只移除文件头和提交模板中已有的公共声明，保留专用头文件。
 - 在 `docs/algo/` 下写调用示例、使用提示。章节页与独立页通过同一路径引用代码片段。新增条目时同步更新章节页和 `mkdocs.yml` 的导航。
 - 构建时逐项检查完整程序的 SHA-256。更改算法或提交模板后，先运行测试，确认通过再更新对应摘要。
+
+## 发布检查
+
+将用例写在 `checks/*.cpp`，首行注释用空格分隔本组调用的模板短名。用例用 `assert` 比较预期结果，可使用固定种子的 `pick(l, r)` 生成闭区间内的随机整数。每个短名至少要有一组用例。
+
+GitHub Actions 构建完成前，`hooks.py` 会调用 `verify.py`。它读取独立页和章节页中的代码，校验提交程序摘要与测试覆盖清单，再用 GNU++17 编译并运行每组用例。测试未通过时构建失败，Pages 保留上次发布的版本。用例和运行记录不会打包到网站。

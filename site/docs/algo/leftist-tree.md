@@ -1,0 +1,27 @@
+# 左偏堆（可并小根堆）
+
+<p>复杂度 合并、插入和弹出 O(log n)　·　根编号 0 表示空</p>
+
+## 模板代码 {#implementation}
+
+<div class="tools" data-key="leftist-tree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "08-data-structures/06-others/02-leftist-tree.hpp"
+~~~~
+
+粘贴到[提交模板](template.md)的 <code>solve()</code> 前。用到的类型别名有 <code>ll</code>。
+
+## 调用方式 {#note-0}
+
+<div><code class="sample">LeftistHeap h; h.push(root,x); h.top(root); h.pop(root); h.meld(root,other)。</code></div>
+
+## 注意事项 {#note-1}
+
+<div class="notes">根变量初值 0，top 和 pop 要求非空。不同根不得共享节点，meld 会清空 other。</div>
+
+## 思路 {#note-2}
+
+<div class="notes">合并时保留较小的根，只递归合并右儿子。回溯时让左儿子的空距离不小于右儿子。</div>
+
+<a class="raw" href="../../snippets/08-data-structures/06-others/02-leftist-tree.hpp" download>下载原始源码</a>
