@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# Retain Material's search controls, loading the template index from a local script. #}
+{% block header %}
+  {{ super() }}
+  <template id="template-search">
+    <label class="md-header__button md-icon" for="__search" aria-label="搜索">
+      {% include ".icons/material/magnify.svg" %}
+    </label>
+    {% include "partials/search.html" %}
+  </template>
+  <dialog id="copy-fallback">
+    <p>按 Ctrl+C 复制选中的内容</p>
+    <textarea readonly aria-label="待复制内容"></textarea>
+    <button type="button">关闭</button>
+  </dialog>
+{% endblock %}
