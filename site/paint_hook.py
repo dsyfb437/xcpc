@@ -33,6 +33,6 @@ def compact(match):
 
 
 def on_page_content(html, page, **kwargs):
-    if page.file.src_uri.startswith(("algo/", "archive/")) or 'class="tools"' not in html:
+    if 'class="tools"' not in html:
         return html
     return BLOCK.sub(compact, html)

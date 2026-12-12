@@ -30,6 +30,9 @@ theme:
       name: 切换至浅色模式
   features:
   - navigation.tabs
+  - navigation.instant
+  - navigation.instant.prefetch
+  - navigation.instant.progress
   - navigation.prune
   - navigation.sections
   - navigation.indexes
@@ -71,12 +74,6 @@ markdown_extensions:
 - pymdownx.tasklist:
     custom_checkbox: true
 - tables
-extra_css:
-- stylesheets/extra.css
-- stylesheets/templates.css
-extra_javascript:
-- javascripts/catalog.js
-- javascripts/templates.js
 nav:
 - 首页:
   - 首页: index.md
@@ -448,3 +445,4 @@ nav:
 hooks:
 - hooks.py
 - paint_hook.py
+- fast_nav.py

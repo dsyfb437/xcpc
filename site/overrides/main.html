@@ -14,3 +14,12 @@
     <button type="button">关闭</button>
   </dialog>
 {% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ handbook_css | url }}">
+  <link rel="preload" href="{{ handbook_js | url }}" as="script">
+  {% include "partials/icons.html" %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ handbook_js | url }}"></script>
+{% endblock %}

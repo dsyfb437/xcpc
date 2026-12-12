@@ -1,3 +1,4 @@
+let codeObserver;
 /* Keep Material's HTML, palette and navigation. Search by title, alias and source code. */
 (() => {
   const base=new URL('../',document.currentScript.src);
@@ -12,11 +13,9 @@
     aliases:aliases.split(' ').map(norm),full:norm(chapter+' '+aliases)
   }));
   const files=new Map(list.map(d=>[d.file,d]));
-  const here=list.find(d=>url(d.file)===location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''));
   let stars=new Set(read('favorites'));
   function remember(file){save('recent',[file,...read('recent').filter(x=>x!==file)].slice(0,30))}
-  if(here)remember(here.file);
-  function bookmarkTarget(bar){return bar.dataset.key?'algo/'+bar.dataset.key+'/':here?.file}
+  function bookmarkTarget(bar){return 'algo/'+bar.dataset.key+'/'}
   function refresh(){
     stars=new Set(read('favorites'));
     for(const b of document.querySelectorAll('.bookmark')){
@@ -36,7 +35,7 @@
       else box.textContent=key==='recent'?'最近打开的算法会显示在这里。':'在模板上方点击「收藏」，即可在这里查看。';
     }
   }
-  refresh();window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
+  window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);
   const flash=new WeakMap();
   function notice(b,msg){
     const orig=b.dataset.label||b.textContent;b.dataset.label=orig;
@@ -55,34 +54,44 @@
     }
     notice(b,'已复制');
   }
-  if(one('#copy-frame'))one('#copy-frame').onclick=e=>copy(cppFrame,e.currentTarget);
-  for(const bar of document.querySelectorAll('.tools')){
-    const code=bar.nextElementSibling.querySelector('pre code');
-    if(!code)continue;
-    const part=()=>code.textContent.trimEnd()+'\n';
-    const file=bookmarkTarget(bar);
-    const button=bar.querySelector('.copy-code');
-    button.onclick=()=>{copy(part(),button);if(file)remember(file)};
-    const whole=bar.querySelector('.copy-full');
-    if(whole)whole.onclick=()=>{
-      copy(cppFrame.replace('void solve() {}',()=>part()+'\nvoid solve() {}'),whole);
-      if(file)remember(file);
-    };
-    const sourceLink=document.createElement('button');
-    sourceLink.type='button';sourceLink.className='copy-source';
-    sourceLink.textContent='复制来源链接';
-    sourceLink.onclick=()=>copy(url(file),sourceLink);
-    bar.querySelector('.bookmark').before(sourceLink);
-    bar.querySelector('.bookmark').onclick=e=>{
-      if(!file)return;
-      if(stars.has(file))stars.delete(file);else stars.add(file);
-      if(save('favorites',[...stars]))refresh();else notice(e.currentTarget,'无法保存收藏');
-    };
-    // The built-in code block icon copies the same text as the visible link.
-    bar.nextElementSibling.addEventListener('click',e=>{
-      if(!e.target.closest('button[data-md-type="copy"]'))return;
-      e.preventDefault();e.stopImmediatePropagation();button.click();
-    },true);
+  function mountPage(){
+    const article = one('article');
+    if(!article || article.dataset.handbook) return;
+    article.dataset.handbook = 'true';
+    const path = location.pathname.replace(/index\.html$/, '');
+    const here = list.find(item => base.pathname + item.file === path);
+    if(here) remember(here.file);
+    refresh();
+    if(one('#copy-frame'))one('#copy-frame').onclick=e=>copy(cppFrame,e.currentTarget);
+    for(const bar of document.querySelectorAll('.tools')){
+      const code=bar.nextElementSibling.querySelector('pre code');
+      if(!code)continue;
+      const part=()=>code.textContent.trimEnd()+'\n';
+      const file=bookmarkTarget(bar);
+      const button=bar.querySelector('.copy-code');
+      button.onclick=()=>{copy(part(),button);if(file)remember(file)};
+      const whole=bar.querySelector('.copy-full');
+      if(whole)whole.onclick=()=>{
+        copy(cppFrame.replace('void solve() {}',()=>part()+'\nvoid solve() {}'),whole);
+        if(file)remember(file);
+      };
+      const sourceLink=document.createElement('button');
+      sourceLink.type='button';sourceLink.className='copy-source';
+      sourceLink.textContent='复制来源链接';
+      sourceLink.onclick=()=>copy(url(file),sourceLink);
+      bar.querySelector('.bookmark').before(sourceLink);
+      bar.querySelector('.bookmark').onclick=e=>{
+        if(!file)return;
+        if(stars.has(file))stars.delete(file);else stars.add(file);
+        if(save('favorites',[...stars]))refresh();else notice(e.currentTarget,'无法保存收藏');
+      };
+      // The built-in code block icon copies the same text as the visible link.
+      bar.nextElementSibling.addEventListener('click',e=>{
+        if(!e.target.closest('button[data-md-type="copy"]'))return;
+        e.preventDefault();e.stopImmediatePropagation();button.click();
+      },true);
+    }
+    paintCode();
   }
   const init=()=>{
     one('.md-header__inner').append(one('#template-search').content.cloneNode(true));
@@ -166,6 +175,10 @@
     input.closest('form').onreset=()=>{input.value='';draw();input.focus()};
     flag.addEventListener('change',()=>flag.checked?open():close());
     window.addEventListener('pagehide',close);
+    window.document$.subscribe(() => {
+      if(flag.checked)close();
+      mountPage();
+    });
     document.addEventListener('keydown',e=>{
       if(e.isComposing||fallback.open)return;
       if(e.key==='Escape'&&flag.checked){
@@ -182,10 +195,11 @@
 })();
 
 // The entire plain text stays searchable and copyable before highlighting.
-(() => {
+function paintCode() {
+  codeObserver?.disconnect();
   const blocks = document.querySelectorAll("code[data-ink]");
   if (!blocks.length || !("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver(entries => {
+  const observer = codeObserver = new IntersectionObserver(entries => {
     for (const {target: code, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(code);
@@ -209,4 +223,4 @@
     }
   }, {rootMargin: "500px 0px"});
   for (const code of blocks) observer.observe(code);
-})();
+}

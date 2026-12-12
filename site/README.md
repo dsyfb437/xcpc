@@ -6,6 +6,12 @@
 
 在 `site/` 下运行 `uv run --locked mkdocs serve`。发布前运行 `uv run --locked mkdocs build --strict`，再运行 `uv run --locked python verify.py`（需要 g++）。修改 `site/` 或 `src/` 并推送到 `main` 后，仓库中的 `.github/workflows/site.yml` 会更新 GitHub Pages。
 
+## 章节和导航
+
+顶部分类先打开目录，原本的整章代码和各算法的独立网址仍然有效。目录由 `fast_nav.py` 从 `mkdocs.yml` 的导航生成。每个算法分类的第一项指向整章 Markdown，后面按原有分组列出条目。
+
+站内链接使用 Material 的即时导航。切换页面时，`templates.js` 通过 `document$` 重新绑定当前文章的复制、收藏和语法高亮。构建时统一打包样式和脚本，文件名随内容变化。
+
 ## 维护模板
 
 - `catalog.json` 每行依次记录短名、标题、章节、搜索别名、源码相对路径和已测完整程序的 SHA-256。
