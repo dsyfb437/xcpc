@@ -97,16 +97,16 @@
       const el=matches.children[active]?.firstElementChild;
       if(el){el.classList.add('selected');if(pos>0)el.scrollIntoView({block:'nearest'});else one('.md-search__scrollwrap').scrollTop=0}
     }
-    let loading = false, loaded = false;
+    let sourceState = 'idle';
     async function searchSource(){
-      if (loading || loaded) return;
-      loading = true;
+      if (sourceState !== 'idle') return;
+      sourceState = 'loading';
       try {
         const res = await fetch(url(sourceURL));
         if (!res.ok) throw new Error('Cannot load source index');
         const bodies = await res.json();
         for (const item of list) item.full += ' ' + norm(bodies[item.slug] || '');
-        loaded = true;
+        sourceState = 'ready';
         if (flag.checked && input.value.trim()) {
           const selected=matches.children[active]?.firstElementChild?.href;
           draw();
@@ -114,8 +114,9 @@
           if(index>0)select(index);
         }
       } catch {
-        if (flag.checked) stats.textContent += ' · 源码索引暂不可用';
-      } finally { loading = false; }
+        sourceState = 'failed';
+        if (flag.checked && input.value.trim()) draw();
+      }
     }
     function draw(){
       const words=input.value.trim().split(/\s+/).map(norm).filter(Boolean);
@@ -139,7 +140,11 @@
         hits.push({item,score});
       }
       hits.sort((a,b)=>b.score-a.score);
-      stats.textContent=words.length?(hits.length?'找到 '+hits.length+' 个结果':loading?'正在搜索源码…':'没有匹配的模板'):'收藏与常用模板';
+      if (!words.length) stats.textContent = '收藏与常用模板';
+      else if (hits.length) stats.textContent = '找到 ' + hits.length + ' 个结果';
+      else stats.textContent = sourceState === 'loading' ? '正在搜索源码…' : '没有匹配的模板';
+      if (words.length && sourceState === 'failed')
+        stats.textContent += ' · 源码索引暂不可用，重新打开搜索可重试';
       const frag=document.createDocumentFragment();
       for(const {item} of hits){
         const li=document.createElement('li'),a=document.createElement('a'),sub=document.createElement('small');
@@ -151,6 +156,7 @@
     }
     function close(){flag.checked=false;input.blur();input.value='';document.body.classList.remove('search-open')}
     function open(){
+      if (sourceState === 'failed') sourceState = 'idle';
       if(!flag.checked)flag.checked=true;
       document.body.classList.add('search-open');draw();
       if(document.activeElement!==input)input.focus({preventScroll:true});
