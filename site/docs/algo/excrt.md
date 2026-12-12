@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="excrt"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="excrt"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "05-number-theory/01-basic/08-excrt.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">逐个合并 x = r mod M 和 x = a mod m。解 M t = a - r mod m，再用最小公倍数作新周期。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>crtcheck</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/05-number-theory/01-basic/08-excrt.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/05-number-theory/01-basic/08-excrt.hpp" download>下载原始源码</a>

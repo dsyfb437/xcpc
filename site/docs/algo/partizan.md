@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="partizan"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="partizan"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "11-game-theory/08-partizan.hpp"
@@ -25,8 +25,4 @@ result[u].left_starts 和 result[u].right_starts 都是问左方能不能赢。<
 
 <div class="notes">分别算左方先走、右方先走时左方能不能赢。左方找能赢的一步，右方找能让左方输的一步。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>games</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/11-game-theory/08-partizan.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/11-game-theory/08-partizan.hpp" download>下载原始源码</a>

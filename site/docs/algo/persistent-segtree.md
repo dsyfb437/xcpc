@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="persistent-segtree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="persistent-segtree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "08-data-structures/04-persistent/01-persistent-segtree.hpp"
@@ -29,10 +29,4 @@
 
 <div class="notes">点修改只复制根到叶的一条路径。两版本计数相减后，按左子树的计数找第 k 小。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>range_kth_smallest</code> 通过全部 24 组数据。
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>advanced</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/08-data-structures/04-persistent/01-persistent-segtree.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/08-data-structures/04-persistent/01-persistent-segtree.hpp" download>下载原始源码</a>

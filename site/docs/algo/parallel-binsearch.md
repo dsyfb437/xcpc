@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="parallel-binsearch"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="parallel-binsearch"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "14-misc/02-offline/03-parallel-binsearch.hpp"
@@ -25,8 +25,4 @@ auto answer = offline_range_kth(a, ops);</code></div>
 
 <div class="notes">按值域二分。按操作原顺序扫，用树状数组数当前区间里有多少值 ≤ mid。查询据此分到左右，去右边时扣掉这些数。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>advanced</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/14-misc/02-offline/03-parallel-binsearch.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/14-misc/02-offline/03-parallel-binsearch.hpp" download>下载原始源码</a>

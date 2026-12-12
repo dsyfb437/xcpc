@@ -7,9 +7,9 @@
   function read(k){try{return JSON.parse(localStorage.getItem(storage(k))||'[]')}catch{return []}}
   function save(k,v){try{localStorage.setItem(storage(k),JSON.stringify(v));return true}catch{return false}}
   const norm=s=>s.toLowerCase().replace(/[\s_\-–（）()\/]/g,'');
-  const list=catalog.map(([title,file,chapter,slug,aliases,status,body])=>({
-    title,file,chapter,slug,status,key:norm(slug),name:norm(title),
-    aliases:aliases.split(' ').map(norm),full:norm(body+' '+chapter+' '+aliases)
+  const list=catalog.map(([title,file,chapter,slug,aliases])=>({
+    title,file,chapter,slug,key:norm(slug),name:norm(title),
+    aliases:aliases.split(' ').map(norm),full:norm(chapter+' '+aliases)
   }));
   const files=new Map(list.map(d=>[d.file,d]));
   const here=list.find(d=>url(d.file)===location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''));
@@ -30,7 +30,7 @@
       for(const path of items){
         const it=files.get(path);if(!it)continue;
         const li=document.createElement('li'),a=document.createElement('a');
-        a.href=url(path);a.textContent=it.title;li.append(a,'　'+it.chapter+' · '+it.status);ul.append(li);
+        a.href=url(path);a.textContent=it.title;li.append(a,'　'+it.chapter);ul.append(li);
       }
       if(ul.childElementCount)box.replaceChildren(ul);
       else box.textContent=key==='recent'?'最近打开的算法会显示在这里。':'在模板上方点击「收藏」，即可在这里查看。';
@@ -97,8 +97,29 @@
       const el=matches.children[active]?.firstElementChild;
       if(el){el.classList.add('selected');if(pos>0)el.scrollIntoView({block:'nearest'});else one('.md-search__scrollwrap').scrollTop=0}
     }
+    let loading = false, loaded = false;
+    async function searchSource(){
+      if (loading || loaded) return;
+      loading = true;
+      try {
+        const res = await fetch(url(sourceURL));
+        if (!res.ok) throw new Error('Cannot load source index');
+        const bodies = await res.json();
+        for (const item of list) item.full += ' ' + norm(bodies[item.slug] || '');
+        loaded = true;
+        if (flag.checked && input.value.trim()) {
+          const selected=matches.children[active]?.firstElementChild?.href;
+          draw();
+          const index=Array.from(matches.children).findIndex(el=>el.firstElementChild.href===selected);
+          if(index>0)select(index);
+        }
+      } catch {
+        if (flag.checked) stats.textContent += ' · 源码索引暂不可用';
+      } finally { loading = false; }
+    }
     function draw(){
       const words=input.value.trim().split(/\s+/).map(norm).filter(Boolean);
+      if(words.length)searchSource();
       const hits=[];
       for(const item of list){
         const idx=hot.indexOf(item.slug);
@@ -118,13 +139,13 @@
         hits.push({item,score});
       }
       hits.sort((a,b)=>b.score-a.score);
-      stats.textContent=words.length?(hits.length?'找到 '+hits.length+' 个结果':'没有匹配的模板'):'收藏与常用模板';
+      stats.textContent=words.length?(hits.length?'找到 '+hits.length+' 个结果':loading?'正在搜索源码…':'没有匹配的模板'):'收藏与常用模板';
       const frag=document.createDocumentFragment();
       for(const {item} of hits){
         const li=document.createElement('li'),a=document.createElement('a'),sub=document.createElement('small');
         li.className='md-search-result__item';a.className='md-search-result__link';
         a.href=url(item.file);a.textContent=(stars.has(item.file)?'★ ':'')+item.title;
-        sub.textContent=item.chapter+' · '+item.status;a.append(sub);li.append(a);frag.append(li);
+        sub.textContent=item.chapter;a.append(sub);li.append(a);frag.append(li);
       }
       matches.replaceChildren(frag);select(0);
     }

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="suffix-array"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="suffix-array"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "10-strings/02-suffix/01-suffix-array.hpp"
@@ -26,10 +26,4 @@ lcp[i] 是 sa[i-1] 和 sa[i] 的公共前缀长度，lcp[0] 为 0。</code></div
 
 <div class="notes">在末尾加最小哨兵。每轮按两个长度减半的排名做计数排序，再重新编号。LCP 用 Kasai 扫描。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>suffixarray</code> 通过全部 50 组数据。
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>strings</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/10-strings/02-suffix/01-suffix-array.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/10-strings/02-suffix/01-suffix-array.hpp" download>下载原始源码</a>

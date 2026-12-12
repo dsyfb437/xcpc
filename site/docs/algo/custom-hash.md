@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="custom-hash"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="custom-hash"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "12-stl/05-custom-hash.hpp"
@@ -25,8 +25,4 @@ unordered_map&lt;pair&lt;int, int&gt;, int, SplitMixHash&gt; points;</code></div
 
 <div class="notes">用 SplitMix64 混合，再加运行时种子，降低输入专门构造碰撞的风险。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>io</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/12-stl/05-custom-hash.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/12-stl/05-custom-hash.hpp" download>下载原始源码</a>

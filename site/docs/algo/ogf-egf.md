@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="ogf-egf"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="ogf-egf"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "07-polynomials/03-others/07-ogf-egf.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">同一计数序列的 EGF 系数等于 OGF 系数除以阶乘。相乘后再乘回阶乘，就得到带二项式系数的卷积。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>compatpoly</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/07-polynomials/03-others/07-ogf-egf.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/07-polynomials/03-others/07-ogf-egf.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="prim"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="prim"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "03-graphs/02-spanning-tree/03-prim.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">每次选离生成树最近的点，再用它更新其他点到树的最便宜边。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>graph</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/03-graphs/02-spanning-tree/03-prim.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/03-graphs/02-spanning-tree/03-prim.hpp" download>下载原始源码</a>

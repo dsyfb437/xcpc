@@ -24,7 +24,3 @@
 - [树剖与线段树](algo/tree-path-sum.md) 已处理剖分序和区间下标的转换，点编号从 1 开始。
 - 求区间第 k 小时，[离散化](algo/discretization.md) 返回的排名从 1 开始，传入[主席树](algo/persistent-segtree.md)前减 1。
 - [平面最远点对](algo/diameter.md) 返回距离平方，可配合 [128 位读写](algo/int128.md) 输出。
-
-## 验证范围
-
-主库包含 301 份算法和 1 份提交模板。常用区全部做过运行测试，全库有 [155 份通过实测](tested.md)。其余仅做了编译、链接和空入口启动检查。详见[验证记录](verification.md)。

@@ -25,7 +25,6 @@
   color:var(--md-accent-fg-color);
 }
 .md-typeset .tools + .highlight {margin-top:.36rem}
-.md-typeset .tools .test-state {color:var(--md-default-fg-color--light)}
 .md-typeset .notes {white-space:pre-wrap;overflow-wrap:anywhere}
 .md-typeset .sample {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.65rem .8rem}
 .md-typeset table td:last-child {min-width:4.5rem}

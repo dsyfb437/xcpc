@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="li-chao"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="li-chao"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "08-data-structures/02-segment-tree/02-li-chao.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">节点保留在中点更优的直线，另一条只可能在一侧更优，递归放进那一侧。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>line_add_get_min</code> 通过全部 15 组数据。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/08-data-structures/02-segment-tree/02-li-chao.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/08-data-structures/02-segment-tree/02-li-chao.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="lca"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="lca"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "02-trees/03-lca.hpp"
@@ -24,10 +24,4 @@
 
 <div class="notes">求树上两点的 LCA 和距离。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>lca</code> 通过全部 25 组数据。
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>tree</code>、<code>path</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/02-trees/03-lca.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/02-trees/03-lca.hpp" download>下载原始源码</a>

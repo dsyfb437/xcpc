@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="auxiliary-tree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="auxiliary-tree"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "02-trees/09-auxiliary-tree.hpp"
@@ -32,8 +32,4 @@ edges 中每条边是 {父亲, 儿子}，沿用原树点编号。</code></div>
 <div class="notes">按 DFS 序排序，补上相邻关键点的 LCA。
 再按 DFS 序走一遍，用栈找到每个点最近的虚树祖先。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>moretrees</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/02-trees/09-auxiliary-tree.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/02-trees/09-auxiliary-tree.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="poly-log-exp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="poly-log-exp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "07-polynomials/02-fps/02-poly-log-exp.hpp"
@@ -25,8 +25,4 @@ ln 的常数项须为 1，exp 的常数项须为 0。NTT 长度至多 2^23。</d
 
 <div class="notes">ln 用积分 f&#x27; / f。exp 从 1 开始，每轮用 g*(1 + f - ln(g)) 修正。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>compatpoly</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/07-polynomials/02-fps/02-poly-log-exp.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/07-polynomials/02-fps/02-poly-log-exp.hpp" download>下载原始源码</a>

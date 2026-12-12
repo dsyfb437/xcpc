@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="exgcd"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="exgcd"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "05-number-theory/01-basic/03-exgcd.hpp"
@@ -23,8 +23,4 @@ ll inv = inv_mod(a, m);        // 没有逆元返回 -1</code></div>
 <div class="notes">exgcd 要求 a、b 非负，返回 gcd(a, b)，并解出 a*x + b*y = gcd(a, b)。
 inv_mod 的 a 可以为负，m 必须为正；没有逆元或模数非法时返回 -1。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>inverse</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/05-number-theory/01-basic/03-exgcd.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/05-number-theory/01-basic/03-exgcd.hpp" download>下载原始源码</a>

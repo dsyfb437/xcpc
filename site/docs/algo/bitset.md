@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="bitset"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="bitset"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "12-stl/03-bitset.hpp"
@@ -25,8 +25,4 @@ bool reachable = can.test(target);  // 0 ≤ target ≤ 100000</code></div>
 
 <div class="notes">初始只能凑出 0。读到一个数 x，就把原有可达的和都加上 x，再并回去。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>dp</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/12-stl/03-bitset.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/12-stl/03-bitset.hpp" download>下载原始源码</a>

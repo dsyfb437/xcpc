@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="centroid-decomposition"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="centroid-decomposition"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "02-trees/05-centroid-decomposition.hpp"
@@ -27,8 +27,4 @@ cpar/cdep 是重心树父亲/深度；dead 是上层已删点。</code></div>
 
 <div class="notes">处理树上路径统计（距离、计数等），每层取重心再递归。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>moretrees</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/02-trees/05-centroid-decomposition.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/02-trees/05-centroid-decomposition.hpp" download>下载原始源码</a>

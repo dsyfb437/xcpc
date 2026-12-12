@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="binary-search"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="binary-search"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "01-basics/01-binary-search.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">在单调区间 [lo, hi] 上找第一个（first_true）或最后一个（last_true）满足 check 的位置。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>basic</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/01-basics/01-binary-search.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/01-basics/01-binary-search.hpp" download>下载原始源码</a>

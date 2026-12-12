@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="fast-io"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="fast-io"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "13-optimization/01-fast-io.hpp"
@@ -31,8 +31,4 @@ while (in.read(x)) out.write(x);</code></div>
 
 <div class="notes">用 fread 和 fwrite 成块读写。read 返回 false 表示读完或遇到不合法的整数。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>io</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/13-optimization/01-fast-io.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/13-optimization/01-fast-io.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="lagrange-inversion"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="lagrange-inversion"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "07-polynomials/03-others/06-lagrange-inversion.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">若 g 是 f 的复合逆，则 g 的第 n 项等于 (x/f)^n 的第 n-1 项除以 n。用截断乘法求幂。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>compatpoly</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/07-polynomials/03-others/06-lagrange-inversion.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/07-polynomials/03-others/06-lagrange-inversion.hpp" download>下载原始源码</a>

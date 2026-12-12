@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="max-clique"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="max-clique"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "03-graphs/05-others/05-max-clique.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">候选点只留与当前团全相邻的点。选一个枢轴，只分支枚举候选里不与它相邻的点。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>compatgraph</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/03-graphs/05-others/05-max-clique.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/03-graphs/05-others/05-max-clique.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="josephus"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="josephus"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "14-misc/05-others/06-josephus.hpp"
@@ -25,8 +25,4 @@
 
 <div class="notes">从只剩一人倒推。圈里有 size 人时，把小圈的答案向后平移 step，再取模。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>dp</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/14-misc/05-others/06-josephus.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/14-misc/05-others/06-josephus.hpp" download>下载原始源码</a>

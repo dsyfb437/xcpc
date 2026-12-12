@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="staircase-nim"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="staircase-nim"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "11-game-theory/04-staircase-nim.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">每次选一级，把任意正数颗石子搬到下一级。搬到地面就不能再动。异或所有奇数级的石子数。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>games</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/11-game-theory/04-staircase-nim.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/11-game-theory/04-staircase-nim.hpp" download>下载原始源码</a>

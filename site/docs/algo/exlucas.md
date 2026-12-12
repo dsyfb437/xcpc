@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="exlucas"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="exlucas"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "05-number-theory/01-basic/06-exlucas.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">模数拆成素数幂。阶乘中单独统计 p 的次数，剩下的部分可以求逆，最后用 CRT 合并。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>moremath</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/05-number-theory/01-basic/06-exlucas.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/05-number-theory/01-basic/06-exlucas.hpp" download>下载原始源码</a>

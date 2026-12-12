@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="tree-centroid"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="tree-centroid"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "02-trees/02-tree-centroid.hpp"
@@ -25,8 +25,4 @@
 <div class="notes">求树的重心。
 DFS 求子树大小；若每个儿子子树和补集都 ≤ n/2，该点就是重心。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>tree</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/02-trees/02-tree-centroid.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/02-trees/02-tree-centroid.hpp" download>下载原始源码</a>

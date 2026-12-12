@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="dynamic-dp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="dynamic-dp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "09-dynamic-programming/03-special/03-dynamic-dp.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">轻儿子的贡献收进点矩阵。重链上做 max-plus 矩阵乘积，点权变化后只沿轻边向上传差值。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>compatds</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/09-dynamic-programming/03-special/03-dynamic-dp.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/09-dynamic-programming/03-special/03-dynamic-dp.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="cdq-divide"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="cdq-divide"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "14-misc/02-offline/01-cdq-divide.hpp"
@@ -25,8 +25,4 @@ count[i] 是三维都 ≤ points[i] 的其他点数。</code></div>
 
 <div class="notes">先按 (x,y,z) 排序并合并相同点。分治时把左半的贡献扫给右半，按 y 扫描，用树状数组统计 z。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>advanced</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/14-misc/02-offline/01-cdq-divide.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/14-misc/02-offline/01-cdq-divide.hpp" download>下载原始源码</a>

@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="hoverline"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="hoverline"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "14-misc/05-others/05-hoverline.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">固定底边，把连续向上的 1 数成高度。每根悬线向两边跨过不低于它的列，算出能撑开的最大矩形。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>dp</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/14-misc/05-others/05-hoverline.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/14-misc/05-others/05-hoverline.hpp" download>下载原始源码</a>

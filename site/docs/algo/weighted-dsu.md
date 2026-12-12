@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="weighted-dsu"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="weighted-dsu"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "08-data-structures/01-basic/11-weighted-dsu.hpp"
@@ -22,8 +22,4 @@ if (auto v = d.diff(x,y)) cout &lt;&lt; *v;</code></div>
 
 <div class="notes">diff(x,y) 与 unite(x,y,w) 均为后者减前者。无关联返回 nullopt。所有差值及中间量应能放进 long long。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>ds</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/08-data-structures/01-basic/11-weighted-dsu.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/08-data-structures/01-basic/11-weighted-dsu.hpp" download>下载原始源码</a>

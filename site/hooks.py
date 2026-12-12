@@ -1,4 +1,5 @@
 """Generate search data, copyable fragments and downloads from the same C++ sources."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -34,7 +35,8 @@ def on_files(files, config, **kwargs):
     rows = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
     catalog = []
     frame = None
-    for slug, title, chapter, aliases, status, path in rows:
+    bodies = {}
+    for slug, title, chapter, aliases, path, expected in rows:
         source = SITE / "cpp17" / path
         if not source.is_file():
             source = SITE.parent / "src" / path
@@ -42,15 +44,25 @@ def on_files(files, config, **kwargs):
         code = fragment(raw, slug)
         if slug == "template":
             frame = code
+        if frame is None:
+            raise ValueError("Place the submission template first")
+        full = code if slug == "template" else frame.replace("void solve() {}", code + "\nvoid solve() {}")
+        if hashlib.sha256(full.encode()).hexdigest() != expected:
+            raise ValueError(f"Source differs from the tested program for {slug}")
+        bodies[slug] = raw
         out = FRAGMENTS / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(code, encoding="utf-8")
         files.append(File.generated(config, "snippets/" + path, content=raw))
-        catalog.append([title, f"algo/{slug}/", chapter, slug, aliases, status, raw])
+        catalog.append([title, f"algo/{slug}/", chapter, slug, aliases])
 
     if frame is None:
         raise ValueError("Missing submission template")
     data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
-    script = f"const catalog = {data};\nconst cppFrame = {json.dumps(frame)};\n"
+    contents = json.dumps(bodies, ensure_ascii=False, separators=(",", ":"))
+    key = hashlib.sha256(contents.encode()).hexdigest()[:12]
+    url = f"javascripts/source-{key}.json"
+    files.append(File.generated(config, url, content=contents))
+    script = f"const sourceURL = {json.dumps(url)};\nconst catalog = {data};\nconst cppFrame = {json.dumps(frame)};\n"
     files.append(File.generated(config, "javascripts/catalog.js", content=script))
     return files

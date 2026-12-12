@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="tree-path-sum"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="tree-path-sum"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "02-trees/17-tree-path-sum.hpp"
@@ -26,10 +26,4 @@ t.add_subtree(u,d); ll z = t.sum_subtree(u);</code></div>
 
 <div class="notes">已内置 HLD 和 SegTree，内部自动转换下标。g 须在使用期间有效。点权题，路径包含 LCA。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>vertex_add_path_sum</code> 通过全部 19 组数据。
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>tree</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/02-trees/17-tree-path-sum.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/02-trees/17-tree-path-sum.hpp" download>下载原始源码</a>

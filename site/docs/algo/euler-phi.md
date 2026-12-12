@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="euler-phi"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="euler-phi"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "05-number-theory/01-basic/07-euler-phi.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">每个不同质因子 p 让答案乘上 (p - 1) / p。整表用线性筛逐个扩展最小质因子。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>math</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/05-number-theory/01-basic/07-euler-phi.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/05-number-theory/01-basic/07-euler-phi.hpp" download>下载原始源码</a>

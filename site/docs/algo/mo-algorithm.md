@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="mo-algorithm"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="mo-algorithm"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "14-misc/03-mo/01-mo-algorithm.hpp"
@@ -25,8 +25,4 @@ queries 每项是 {l,r}，答案按输入顺序返回。</code></div>
 
 <div class="notes">左端点分块。同一块里右端点蛇形排序，移动端点时只更新进出区间的数。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>dp</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/14-misc/03-mo/01-mo-algorithm.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/14-misc/03-mo/01-mo-algorithm.hpp" download>下载原始源码</a>

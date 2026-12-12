@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="pbds"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="pbds"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "12-stl/01-pbds.hpp"
@@ -27,8 +27,4 @@ auto it = s.find_by_order(k);  // 越界返回 s.end()</code></div>
 
 <div class="notes">用法跟 set 一样，另外有 order_of_key 和 find_by_order。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>io</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/12-stl/01-pbds.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/12-stl/01-pbds.hpp" download>下载原始源码</a>

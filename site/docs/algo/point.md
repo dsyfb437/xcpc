@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="point"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="point"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "06-geometry/01-point.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">整数坐标；点积、叉积、长度平方和转向都用 __int128。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>points</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/06-geometry/01-point.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/06-geometry/01-point.hpp" download>下载原始源码</a>

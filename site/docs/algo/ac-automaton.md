@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="ac-automaton"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="ac-automaton"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "10-strings/01-matching/04-ac-automaton.hpp"
@@ -27,8 +27,4 @@ long long hits = ac.count(text)[id];</code></div>
 
 <div class="notes">Trie 的失配边指向最长可用后缀。文本扫一遍记到达次数，再按 BFS 逆序沿失配边汇总。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>strings</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/10-strings/01-matching/04-ac-automaton.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/10-strings/01-matching/04-ac-automaton.hpp" download>下载原始源码</a>

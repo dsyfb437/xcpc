@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="floyd"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="floyd"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "03-graphs/01-shortest/04-floyd.hpp"
@@ -25,8 +25,4 @@
 
 <div class="notes">枚举允许作为中转的点 k，用 i 到 k 再到 j 尝试更新 d[i][j]。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>graph</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/03-graphs/01-shortest/04-floyd.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/03-graphs/01-shortest/04-floyd.hpp" download>下载原始源码</a>

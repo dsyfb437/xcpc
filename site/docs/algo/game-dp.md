@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="game-dp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">本地实测</span></div>
+<div class="tools" data-key="game-dp"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "11-game-theory/06-game-dp.hpp"
@@ -25,8 +25,4 @@ bool first_wins = win[start];</code></div>
 
 <div class="notes">只要能一步走到对手必败的状态，当前就必胜。没有合法走法时当前必败。</div>
 
-## 验证记录 {#results}
-
-通过 GNU++17 本地测试及未定义行为检查。测试组包括 <code>games</code>。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/11-game-theory/06-game-dp.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/11-game-theory/06-game-dp.hpp" download>下载原始源码</a>

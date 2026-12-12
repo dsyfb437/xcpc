@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="scc"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="scc"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "03-graphs/03-connectivity/01-scc.hpp"
@@ -24,8 +24,4 @@ if (scc.comp[u] == scc.comp[v]) 同一个分量</code></div>
 判 2-SAT 时看 x 和 x+n 是否同分量；赋值用 comp[x] &lt; comp[x+n]。
 DFS 用显式栈记录走到了哪条出边。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>scc</code> 通过全部 12 组数据。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/03-graphs/03-connectivity/01-scc.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/03-graphs/03-connectivity/01-scc.hpp" download>下载原始源码</a>

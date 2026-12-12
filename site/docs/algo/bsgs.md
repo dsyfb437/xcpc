@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="bsgs"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button><span class="test-state">题库通过</span></div>
+<div class="tools" data-key="bsgs"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "05-number-theory/03-congruence/02-bsgs.hpp"
@@ -24,8 +24,4 @@
 
 <div class="notes">先用 gcd 逐层约掉公因子。互质以后把指数分成大步和小步，查表找第一次相遇。</div>
 
-## 验证记录 {#results}
-
-Library Checker 的 <code>discrete_logarithm_mod</code> 通过全部 20 组数据。
-
-[全库验证记录](../verification.md)　<a class="raw" href="../../snippets/05-number-theory/03-congruence/02-bsgs.hpp" download>下载原始源码</a>
+<a class="raw" href="../../snippets/05-number-theory/03-congruence/02-bsgs.hpp" download>下载原始源码</a>
