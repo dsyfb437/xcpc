@@ -1,7 +1,10 @@
 /**
  * @brief 线段树分治与离线动态连通性
  * @complexity 每个生存区间 O(log Q log n)，另计叶子查询
- * @index 点 1-based，Q 个时刻 0..Q-1。传每条边生效的 [l,r)，含 RollbackDSU。重边各自记录
+ * @index 点 1-based，时刻 0..Q-1
+ * @usage TimeConnectivity t(n,Q); t.add(l,r,u,v); t.run(visit);
+ *   在每个时刻 i 调用 visit(i, d)，d 为只读的 RollbackDSU。
+ * @pitfall 每条边在 [l,r) 生效，重边各自记录。已内置 RollbackDSU。
  */
 #pragma once
 #include <bits/stdc++.h>

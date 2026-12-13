@@ -27,9 +27,9 @@ struct SplitMixHash {
         return mix(x + ull(seed));
     }
 
-    template <integral A, integral B> size_t operator()(const pair<A, B> &p) const {
+    template <class A, class B> size_t operator()(const pair<A, B> &p) const {
         ull a = mix(ull(p.first));
         ull b = mix(ull(p.second));
-        return (*this)(a ^ rotl(b, 1));
+        return (*this)(a ^ ((b << 1) | (b >> 63)));
     }
 };

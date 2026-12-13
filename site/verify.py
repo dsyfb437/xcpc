@@ -49,6 +49,9 @@ def check_shortcuts(site, js, code):
 def rendered(site):
     rows = json.loads((BASE / "catalog.json").read_text(encoding="utf-8"))
     hashes = {row[0]: row[-1] for row in rows}
+    sources = {row[4] for row in rows}
+    if len(sources) != len(rows):
+        raise ValueError("Duplicate source path in catalog")
     pages = {p.parent.name for p in (site / "algo").glob("*/index.html")}
     if len(hashes) != len(rows) or pages != hashes.keys():
         raise ValueError("Catalog and generated pages disagree")
@@ -57,9 +60,7 @@ def rendered(site):
         [(key, part)] = blocks(site / "algo" / slug / "index.html")
         if key != slug:
             raise ValueError(f"Wrong copy target in {slug}")
-        source = BASE / "cpp17" / path
-        if not source.is_file():
-            source = BASE.parent / "src" / path
+        source = BASE.parent / "src" / path
         if (site / "snippets" / path).read_text(encoding="utf-8") != source.read_text(encoding="utf-8"):
             raise ValueError(f"Source download changed for {slug}")
         code[slug] = part

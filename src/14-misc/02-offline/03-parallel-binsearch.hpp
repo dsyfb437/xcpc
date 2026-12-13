@@ -44,17 +44,17 @@ inline vector<ll> offline_range_kth(const vector<ll> &a,
     vector<Event> events;
     for (int i = 0; i < n; i++) {
         current[i] = rank(a[i]);
-        events.push_back({.pos = i, .delta = 1, .rank = current[i]});
+        events.push_back({i, 1, current[i]});
     }
     for (const auto &op : ops) {
         if (const auto *change = get_if<RangeKthChange>(&op)) {
             int i = change->pos;
-            events.push_back({.pos = i, .delta = -1, .rank = current[i]});
+            events.push_back({i, -1, current[i]});
             current[i] = rank(change->value);
-            events.push_back({.pos = i, .delta = 1, .rank = current[i]});
+            events.push_back({i, 1, current[i]});
         } else {
             auto [l, r, k] = get<RangeKthQuery>(op);
-            events.push_back({.l = l, .r = r, .k = k, .id = queries++});
+            events.push_back({0, 0, 0, l, r, k, queries++});
         }
     }
     if (queries == 0)

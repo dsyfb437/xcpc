@@ -65,9 +65,7 @@ def on_files(files, config, **kwargs):
     frame = None
     bodies, notes = {}, {}
     for slug, title, chapter, aliases, path, expected in rows:
-        source = SITE / "cpp17" / path
-        if not source.is_file():
-            source = SITE.parent / "src" / path
+        source = SITE.parent / "src" / path
         raw = source.read_text(encoding="utf-8")
         code = fragment(raw, slug)
         if slug == "template":

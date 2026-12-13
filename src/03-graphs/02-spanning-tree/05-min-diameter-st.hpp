@@ -1,8 +1,8 @@
 /**
  * @brief 带权最小直径生成树
- * @complexity O(n^3 + mn log n)
+ * @complexity O(n(n + m log(m+2)) + mn log(n+1))
  * @index 点和边编号 0-based
- * @idea 树的中心可以在边内。Floyd 后逐边扫描距离函数的转折点，找最小的最大距离，再从该点建最短路树。
+ * @idea 树的中心可以在边内。从每个点跑 Dijkstra，逐边扫描距离函数的转折点，找最小的最大距离，再从该点建最短路树。
  * @usage minimum_diameter_tree(n, edges) 返回 {最小直径, 原图边编号表}，每条输入边为 {u, v, w}。
  * @pitfall 无向图，边权为非负整数。不连通返回 {-1, 空表}。最长有限路径及中间倍增值须小于 2^60。
  */
@@ -17,14 +17,29 @@ minimum_diameter_tree(int n, const vector<tuple<int, int, ll>> &edges) {
         return {0, {}};
     constexpr ll inf = 1LL << 60;
     vector d(n, vector<ll>(n, inf));
-    for (int u = 0; u < n; u++)
-        d[u][u] = 0;
-    for (auto [u, v, w] : edges)
-        d[u][v] = d[v][u] = min(d[u][v], w);
-    for (int k = 0; k < n; k++)
-        for (int u = 0; u < n; u++)
-            for (int v = 0; v < n; v++)
-                d[u][v] = min(d[u][v], d[u][k] + d[k][v]);
+    // 稀疏图上逐源跑 Dijkstra，后面求边上中心仍然用完整距离表。
+    vector<vector<pair<int, ll>>> adj(n);
+    for (auto [u, v, w] : edges) {
+        adj[u].emplace_back(v, w);
+        adj[v].emplace_back(u, w);
+    }
+    for (int s = 0; s < n; ++s) {
+        using Entry = pair<ll, int>;
+        priority_queue<Entry, vector<Entry>, greater<Entry>> heap;
+        auto &row = d[s];
+        row[s] = 0;
+        heap.emplace(0, s);
+        while (!heap.empty()) {
+            auto [du, u] = heap.top();
+            heap.pop();
+            if (du != row[u]) continue;
+            for (auto [v, w] : adj[u]) {
+                if (w >= row[v] - du) continue;
+                row[v] = du + w;
+                heap.emplace(row[v], v);
+            }
+        }
+    }
     for (ll value : d[0])
         if (value == inf)
             return {-1, {}};

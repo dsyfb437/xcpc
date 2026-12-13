@@ -12,9 +12,13 @@
 using namespace std;
 using ll = long long;
 
-template <input_iterator It, sentinel_for<It> End, class RNG>
-vector<iter_value_t<It>> reservoir_sample(It first, End last, size_t k, RNG &rng) {
+template <class It, class End, class RNG>
+auto reservoir_sample(It first, End last, size_t k, RNG &rng) {
+#if __cplusplus >= 202002L
     vector<iter_value_t<It>> sample;
+#else
+    vector<typename iterator_traits<It>::value_type> sample;
+#endif
     if (k == 0)
         return sample;
     size_t seen = 0;

@@ -34,7 +34,7 @@ template <class T, class Op> struct CatTree {
         assert(0 <= l && l < r && r <= (int)values.size());
         if (l == --r)
             return values[l];
-        int level = bit_width((unsigned)(l ^ r)) - 1;
+        int level = 31 - __builtin_clz(unsigned(l ^ r));
         return op(table[level][l], table[level][r]);
     }
 };

@@ -4,12 +4,13 @@
  * @index 点 1-based
  * @idea 每次用 SPFA 找费用最小的增广路，沿路送流。
  * @usage MCMF f(n); f.add_edge(u, v, cap, cost); f.flow(s, t) 返回本次新增的 {流量, 费用}。
- * @pitfall s、t 必须不同，容量非负。允许负边，但不能有负费用环。流量和答案须放进 long long；距离和费用中间量用 __int128。
+ * @pitfall s、t 必须不同，容量非负。允许负边，但不能有负费用环。流量和最终费用须放进 long long。最短路距离用 __int128，费用按 2^64 累加。
  */
 #pragma once
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
+using ull = unsigned long long;
 
 struct MCMF {
     using Wide = __int128;
@@ -36,7 +37,8 @@ struct MCMF {
         assert(s != t);
         constexpr Wide INF = Wide{1} << 120;
         ll total_flow = 0;
-        Wide total_cost = 0;
+        // 只需最终费用能放入 ll。途中正负费用可抵消，按 2^64 累加以免有符号溢出。
+        ull total_cost = 0;
         vector<Wide> dist(n + 1);
         vector<int> inq(n + 1), pv(n + 1), pe(n + 1);
         while (true) {
@@ -73,10 +75,12 @@ struct MCMF {
                 Edge &e = g[pv[v]][pe[v]];
                 e.cap -= add;
                 g[v][e.rev].cap += add;
-                total_cost += add * e.cost;
             }
+            total_cost += ull(add) * ull(dist[t]);
             total_flow += add;
         }
-        return {total_flow, (ll)total_cost};
+        ll cost = total_cost <= ull(LLONG_MAX) ? ll(total_cost)
+                                               : -1 - ll(~total_cost);
+        return {total_flow, cost};
     }
 };

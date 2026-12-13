@@ -16,7 +16,7 @@ struct JumpTable {
     vector<vector<int>> up;
 
     JumpTable(const vector<int> &next, ull max_steps)
-        : up(bit_width(max_steps), next) {
+        : up(max_steps ? 64 - __builtin_clzll(max_steps) : 0, next) {
         for (int j = 1; j < (int)up.size(); j++)
             for (int u = 0; u < (int)next.size(); u++)
                 up[j][u] = up[j - 1][up[j - 1][u]];

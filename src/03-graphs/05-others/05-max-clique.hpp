@@ -22,23 +22,23 @@ inline vector<int> maximum_clique(const vector<vector<int>> &adj) {
 
     vector<int> best, clique;
     auto dfs = [&](auto &&self, ull available, ull used) -> void {
-        if (clique.size() + popcount(available) <= best.size())
+        if (clique.size() + __builtin_popcountll(available) <= best.size())
             return;
         if (!available) {
             best = clique;
             return;
         }
 
-        int pivot = countr_zero(available | used);
+        int pivot = __builtin_ctzll(available | used);
         for (ull bits = available | used; bits; bits &= bits - 1) {
-            int u = countr_zero(bits);
-            if (popcount(neighbors[u] & available) >
-                popcount(neighbors[pivot] & available))
+            int u = __builtin_ctzll(bits);
+            if (__builtin_popcountll(neighbors[u] & available) >
+                __builtin_popcountll(neighbors[pivot] & available))
                 pivot = u;
         }
         ull choices = available & ~neighbors[pivot];
         for (; choices; choices &= choices - 1) {
-            int u = countr_zero(choices);
+            int u = __builtin_ctzll(choices);
             ull bit = ull{1} << u;
             clique.push_back(u);
             self(self, available & neighbors[u], used & neighbors[u]);

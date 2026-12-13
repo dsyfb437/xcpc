@@ -2,7 +2,7 @@
 
 ```
 src/
-├── 01-basics/               # 基础算法（12）
+├── 01-basics/               # 基础算法（16）
 │   ├── 00-template.cpp            # 提交模板
 │   ├── 01-binary-search.hpp       # 整数二分
 │   ├── 02-real-binary-search.hpp  # 实数二分
@@ -14,8 +14,12 @@ src/
 │   ├── 08-binary-lifting.hpp      # 倍增
 │   ├── 09-divide-conquer.hpp      # 递归与分治
 │   ├── 10-greedy.hpp              # 贪心
-│   └── 11-construction.hpp        # 构造
-├── 02-trees/                # 树上问题（16）
+│   ├── 11-construction.hpp        # 构造
+│   ├── 12-int128.hpp              # __int128 输入输出
+│   ├── 13-div.hpp                 # 有符号整数除法与正模
+│   ├── 14-grid-sums.hpp           # 二维前缀和与差分
+│   └── 15-kadane.hpp              # 最大子段和与端点
+├── 02-trees/                # 树上问题（18）
 │   ├── 01-tree-diameter.hpp             # 树的直径
 │   ├── 02-tree-centroid.hpp             # 树的重心
 │   ├── 03-lca.hpp                       # 最近公共祖先（倍增）
@@ -31,15 +35,18 @@ src/
 │   ├── 13-tree-decomposition.hpp        # 树分块
 │   ├── 14-dynamic-tree-divide.hpp       # 点分树 / 动态点分治
 │   ├── 15-tree-ahu.hpp                  # AHU 树同构
-│   └── 16-tree-random-walk.hpp          # 树上随机游走
-├── 03-graphs/               # 图论（37）
-│   ├── 01-shortest/       # 最短路（6）
+│   ├── 16-tree-random-walk.hpp          # 树上随机游走
+│   ├── 17-tree-path-sum.hpp             # 树剖与线段树
+│   └── 18-reroot.hpp                    # 换根 DP
+├── 03-graphs/               # 图论（39）
+│   ├── 01-shortest/       # 最短路（7）
 │   │   ├── 01-dijkstra.hpp                 # Dijkstra（堆优化）
 │   │   ├── 02-difference-constraints.hpp   # 差分约束
 │   │   ├── 03-spfa.hpp                     # Bellman-Ford / SPFA / 判负环
 │   │   ├── 04-floyd.hpp                    # Floyd 全源最短路
 │   │   ├── 05-kth-shortest.hpp             # k 短路
-│   │   └── 06-mod-shortest.hpp             # 同余最短路
+│   │   ├── 06-mod-shortest.hpp             # 同余最短路
+│   │   └── 07-zero-one-bfs.hpp             # 0-1 BFS
 │   ├── 02-spanning-tree/  # 生成树（5）
 │   │   ├── 01-kruskal.hpp                  # 最小生成树（Kruskal）
 │   │   ├── 02-directed-mst.hpp             # 最小树形图（朱刘）
@@ -59,12 +66,13 @@ src/
 │   │   ├── 10-connectivity.hpp             # 点 / 边连通度
 │   │   ├── 11-ring-count.hpp               # 环计数
 │   │   └── 12-hamilton.hpp                 # 哈密顿图
-│   ├── 04-matching/       # 匹配（5）
+│   ├── 04-matching/       # 匹配（6）
 │   │   ├── 01-hopcroft-karp.hpp            # 二分图最大匹配（Hopcroft-Karp）
 │   │   ├── 02-km.hpp                       # 二分图最大权匹配（KM）
 │   │   ├── 03-blossom.hpp                  # 一般图最大匹配（带花树）
 │   │   ├── 04-general-weight-matching.hpp  # 一般图最大权匹配
-│   │   └── 05-stable-matching.hpp          # 稳定匹配
+│   │   ├── 05-stable-matching.hpp          # 稳定匹配
+│   │   └── 06-bipartite.hpp                # 二分图判定与染色
 │   └── 05-others/         # 其他（9）
 │       ├── 01-stoer-wagner.hpp             # 全局最小割（Stoer-Wagner）
 │       ├── 02-prufer.hpp                   # Prüfer 序列
@@ -83,8 +91,8 @@ src/
 │   ├── 04-max-weight-closure.hpp  # 最大权闭合子图
 │   ├── 05-min-cut-tree.hpp        # 最小割树（Gomory-Hu）
 │   └── 06-min-cut.hpp             # 最小割
-├── 05-number-theory/        # 数论（54）
-│   ├── 01-basic/           # 基础（13）
+├── 05-number-theory/        # 数论（56）
+│   ├── 01-basic/           # 基础（14）
 │   │   ├── 01-sieve.hpp                  # 线性筛
 │   │   ├── 02-mod-pow.hpp                # 快速幂
 │   │   ├── 03-exgcd.hpp                  # 扩展欧几里得 / 逆元
@@ -97,7 +105,8 @@ src/
 │   │   ├── 10-bezout.hpp                 # 裴蜀定理 / 线性同余
 │   │   ├── 11-lift-exponent.hpp          # 升幂引理（LTE）
 │   │   ├── 12-factorial-mod.hpp          # 阶乘取模
-│   │   └── 13-congruence-equation.hpp    # 同余方程
+│   │   ├── 13-congruence-equation.hpp    # 同余方程
+│   │   └── 14-modint.hpp                 # 固定素数模数 ModInt
 │   ├── 02-primes/          # 素数（3）
 │   │   ├── 01-miller-rabin.hpp           # Miller-Rabin 素性测试
 │   │   ├── 02-pollard-rho.hpp            # Pollard-Rho 分解质因数
@@ -136,17 +145,18 @@ src/
 │   │   ├── 04-zhouge-sieve.hpp           # 洲阁筛
 │   │   ├── 05-dirichlet-convolution.hpp  # 狄利克雷卷积
 │   │   └── 06-powerful-number-sieve.hpp  # Powerful Number 筛
-│   ├── 06-linear-algebra/  # 线性代数（6）
+│   ├── 06-linear-algebra/  # 线性代数（7）
 │   │   ├── 01-matrix-pow.hpp             # 矩阵快速幂
 │   │   ├── 02-linear-basis.hpp           # 线性基（异或）
 │   │   ├── 03-gauss.hpp                  # 高斯消元（实数）
 │   │   ├── 04-simplex.hpp                # 单纯形 / 线性规划
 │   │   ├── 05-determinant.hpp            # 行列式
-│   │   └── 06-characteristic-poly.hpp    # 特征多项式
+│   │   ├── 06-characteristic-poly.hpp    # 特征多项式
+│   │   └── 08-xor-gauss.hpp              # 异或高斯消元
 │   └── 07-numerical/       # 数值方法（1）
 │       └── 01-numerical-integration.hpp  # 数值积分
 ├── 05-number-theory-notes/  # 数论常见结论及例题（0）
-├── 06-geometry/             # 几何（15）
+├── 06-geometry/             # 几何（17）
 │   ├── 01-point.hpp                 # 点与向量
 │   ├── 02-convex-hull.hpp           # 凸包（Andrew）
 │   ├── 03-half-plane.hpp            # 半平面交
@@ -161,7 +171,9 @@ src/
 │   ├── 12-triangulation.hpp         # 三角剖分
 │   ├── 13-nearest-points.hpp        # 平面最近点对
 │   ├── 14-random-incremental.hpp    # 随机增量法
-│   └── 15-inversion.hpp             # 反演变换
+│   ├── 15-inversion.hpp             # 反演变换
+│   ├── 16-diameter.hpp              # 凸包直径
+│   └── 17-polygon.hpp               # 多边形面积与点包含
 ├── 07-polynomials/          # 多项式（19）
 │   ├── 01-transform/  # 变换（4）
 │   │   ├── 01-ntt.hpp                   # NTT / 多项式乘法
@@ -185,8 +197,8 @@ src/
 │       ├── 05-symbolic-method.hpp       # 符号化方法
 │       ├── 06-lagrange-inversion.hpp    # Lagrange 反演
 │       └── 07-ogf-egf.hpp               # OGF / EGF
-├── 08-data-structures/      # 数据结构（44）
-│   ├── 01-basic/          # 基础（10）
+├── 08-data-structures/      # 数据结构（49）
+│   ├── 01-basic/          # 基础（13）
 │   │   ├── 01-dsu.hpp                     # 并查集
 │   │   ├── 02-fenwick.hpp                 # 树状数组
 │   │   ├── 03-fenwick2d.hpp               # 二维树状数组
@@ -196,8 +208,11 @@ src/
 │   │   ├── 07-pairing-heap.hpp            # 配对堆
 │   │   ├── 08-block-list.hpp              # 块状链表
 │   │   ├── 09-sqrt-tree.hpp               # Sqrt Tree
-│   │   └── 10-block-array.hpp             # 块状数组
-│   ├── 02-segment-tree/   # 线段树（8）
+│   │   ├── 10-block-array.hpp             # 块状数组
+│   │   ├── 11-weighted-dsu.hpp            # 带权并查集
+│   │   ├── 12-rollback-dsu.hpp            # 可撤销并查集
+│   │   └── 13-xor-trie.hpp                # 可删除 01-Trie
+│   ├── 02-segment-tree/   # 线段树（10）
 │   │   ├── 01-segment-tree.hpp            # 线段树（区间加、区间和）
 │   │   ├── 02-li-chao.hpp                 # 李超树
 │   │   ├── 03-segment-tree-beats.hpp      # Segment Tree Beats
@@ -205,7 +220,9 @@ src/
 │   │   ├── 05-seg-merge-split.hpp         # 线段树合并 / 分裂
 │   │   ├── 06-cat-tree.hpp                # 猫树
 │   │   ├── 07-dividing-tree.hpp           # 划分树
-│   │   └── 08-kinetic-tournament.hpp      # Kinetic Tournament Tree
+│   │   ├── 08-kinetic-tournament.hpp      # Kinetic Tournament Tree
+│   │   ├── 09-affine.hpp                  # 区间仿射变换线段树
+│   │   └── 10-time-connectivity.hpp       # 线段树分治与离线动态连通性
 │   ├── 03-balanced-tree/  # 平衡树（12）
 │   │   ├── 01-splay.hpp                   # Splay
 │   │   ├── 02-treap.hpp                   # Treap

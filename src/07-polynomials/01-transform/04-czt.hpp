@@ -4,7 +4,7 @@
  * @index 结果下标 0 到 m - 1
  * @idea 将 q^(ij) 拆成三个三角指数因子，反转加权后的系数，一次卷积即可取出所有点值。
  * @usage chirp_z(f,a,q,m) 返回 f(a*q^j)，j 从 0 到 m - 1。
- * @pitfall 模 998244353，q 非零，a 可为零。输入系数和参数先归约，NTT 长度至多 2^23。
+ * @pitfall 模 998244353，a 和 q 均可为零。q = 0 时取值点依次为 a, 0, 0, …。输入系数和参数先归约，NTT 长度至多 2^23。
  */
 #pragma once
 #include <bits/stdc++.h>
@@ -64,7 +64,8 @@ inline vector<int> multiply(vector<int> a, vector<int> b) {
                 answer[i + j] = (answer[i + j] + 1LL * a[i] * b[j]) % mod;
         return answer;
     }
-    int n = (int)bit_ceil((unsigned)size);
+    int n = 1;
+    while (n < size) n *= 2;
     assert(n <= (1 << 23));
     a.resize(n);
     b.resize(n);
@@ -80,10 +81,18 @@ inline vector<int> multiply(vector<int> a, vector<int> b) {
 
 inline vector<int> chirp_z(const vector<int> &f, int a, int q, int m) {
     using namespace chirp_z_detail;
-    assert(q != 0);
     int n = (int)f.size();
-    if (n == 0 || m == 0)
-        return vector<int>(m);
+    if (m == 0)
+        return {};
+    if (n == 0 || q == 0) {
+        // 空多项式恒为 0。q = 0 时只需单独计算首点 f(a)。
+        vector<int> answer(m, n ? f[0] : 0);
+        ll first = 0;
+        for (auto it = f.rbegin(); it != f.rend(); ++it)
+            first = (first * a + *it) % mod;
+        answer[0] = int(first);
+        return answer;
+    }
     vector<int> left(n), kernel(n + m - 1);
     int qi = power(q, mod - 2);
     ll a_power = 1, weight = 1, step = 1;

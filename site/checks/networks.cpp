@@ -38,7 +38,25 @@ for(int rep=0;rep<180;rep++){
     }
     auto [diam,ids]=minimum_diameter_tree(n,edges);
     assert(diam==(best==9999?-1:best));
-    if(diam>=0)assert((int)ids.size()==n-1);
+    if (diam >= 0) {
+        assert((int)ids.size() == n - 1);
+        vector d(n, vector<ll>(n, 9999));
+        for (int i = 0; i < n; i++) d[i][i] = 0;
+        for (int id : ids) {
+            auto [u, v, w] = edges.at(id);
+            d[u][v] = d[v][u] = w;
+        }
+        for (int k = 0; k < n; k++)
+            for (int i = 0; i < n; i++)
+                for (int j = 0; j < n; j++)
+                    d[i][j] = min(d[i][j], d[i][k] + d[k][j]);
+        ll actual = 0;
+        for (const auto &row : d)
+            actual = max(actual, *max_element(row.begin(), row.end()));
+        assert(actual == diam);
+    } else {
+        assert(ids.empty());
+    }
     vector<int> term={0,1};if(n>2)term.push_back(n-1);
     assert(steiner_tree(graph,term)==(steiner==9999?-1:steiner));
     vector<tuple<int,int,ll>> de;

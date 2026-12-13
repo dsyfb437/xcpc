@@ -26,6 +26,6 @@ inline optional<int> lte_difference(ull a, ull b, ull n, ull p) {
     };
     int result = valuation(diff);
     if (p == 2 && n % 2 == 0)
-        result += countr_zero(a + b) - 1;
+        result += (a + b ? __builtin_ctzll(a + b) : 64) - 1;
     return result + valuation(n);
 }

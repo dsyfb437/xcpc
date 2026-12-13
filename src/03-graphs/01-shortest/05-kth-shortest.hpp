@@ -36,7 +36,7 @@ inline ll kth_shortest(const vector<vector<pair<int, ll>>> &g, int s, int t,
         if (d != h[u])
             continue;
         for (auto [v, w] : rev[u]) {
-            if (d + w >= h[v])
+            if (w >= h[v] - d)
                 continue;
             h[v] = d + w;
             pq.emplace(h[v], v);
@@ -58,7 +58,7 @@ inline ll kth_shortest(const vector<vector<pair<int, ll>>> &g, int s, int t,
         if (u == t && popped[u] == k)
             return d;
         for (auto [v, w] : g[u])
-            if (h[v] != inf && popped[v] < k)
+            if (popped[v] < k && w < inf - d - h[v])
                 candidates.emplace(d + w + h[v], d + w, v);
     }
     return -1;

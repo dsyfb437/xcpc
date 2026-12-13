@@ -27,12 +27,12 @@ inline vector<int> hamilton_path(const vector<vector<int>> &adj,
     for (unsigned mask = 1; mask <= full; mask++) {
         if (cycle && !(mask & 1))
             continue;
-        if (has_single_bit(mask)) {
+        if ((mask & (mask - 1)) == 0) {
             ends[mask] = mask;
             continue;
         }
         for (unsigned bits = mask; bits; bits &= bits - 1) {
-            int v = countr_zero(bits);
+            int v = __builtin_ctzll(bits);
             unsigned bit = 1U << v;
             if (ends[mask ^ bit] & incoming[v])
                 ends[mask] |= bit;
@@ -46,7 +46,7 @@ inline vector<int> hamilton_path(const vector<vector<int>> &adj,
 
     vector<int> path;
     for (unsigned mask = full; mask;) {
-        int v = countr_zero(last);
+        int v = __builtin_ctzll(last);
         path.push_back(v);
         mask ^= 1U << v;
         last = ends[mask] & incoming[v];

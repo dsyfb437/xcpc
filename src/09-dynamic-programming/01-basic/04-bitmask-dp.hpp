@@ -16,10 +16,10 @@ inline ll assignment_dp(const vector<vector<int>> &cost) {
     vector<ll> dp(states, LLONG_MAX);
     dp[0] = 0;
     for (int mask = 0; mask + 1 < states; mask++) {
-        int u = popcount((unsigned)mask);
+        int u = __builtin_popcountll((unsigned)mask);
         unsigned remaining = (states - 1) ^ mask;
         for (; remaining; remaining &= remaining - 1) {
-            int v = countr_zero(remaining);
+            int v = __builtin_ctzll(remaining);
             int next = mask | (1 << v);
             dp[next] = min(dp[next], dp[mask] + cost[u][v]);
         }

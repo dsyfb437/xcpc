@@ -17,11 +17,11 @@ inline pair<ll, vector<int>> weighted_matching(const vector<vector<ll>> &w) {
     vector<ll> dp(states);
     vector<int> choice(states, -1);
     for (unsigned mask = 1; mask < states; mask++) {
-        int u = countr_zero(mask);
+        int u = __builtin_ctzll(mask);
         unsigned rest = mask & (mask - 1);
         dp[mask] = dp[rest];
         for (unsigned bits = rest; bits; bits &= bits - 1) {
-            int v = countr_zero(bits);
+            int v = __builtin_ctzll(bits);
             ll candidate = dp[rest ^ (1U << v)] + w[u][v];
             if (w[u][v] > 0 && candidate > dp[mask]) {
                 dp[mask] = candidate;
@@ -32,7 +32,7 @@ inline pair<ll, vector<int>> weighted_matching(const vector<vector<ll>> &w) {
 
     vector<int> mate(n, -1);
     for (unsigned mask = states - 1; mask;) {
-        int u = countr_zero(mask), v = choice[mask];
+        int u = __builtin_ctzll(mask), v = choice[mask];
         mask &= mask - 1;
         if (v != -1) {
             mate[u] = v;

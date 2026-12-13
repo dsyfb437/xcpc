@@ -57,15 +57,24 @@ class BigInt {
         return out;
     }
 
-    bool operator==(const BigInt &) const = default;
-
-    strong_ordering operator<=>(const BigInt &other) const {
-        if (digits.size() != other.digits.size())
-            return digits.size() <=> other.digits.size();
-        return lexicographical_compare_three_way(digits.rbegin(), digits.rend(),
-                                                 other.digits.rbegin(),
-                                                 other.digits.rend());
+    bool operator==(const BigInt &b) const { return digits == b.digits; }
+    bool operator<(const BigInt &b) const {
+        if (digits.size() != b.digits.size())
+            return digits.size() < b.digits.size();
+        return lexicographical_compare(digits.rbegin(), digits.rend(),
+                                       b.digits.rbegin(), b.digits.rend());
     }
+    bool operator!=(const BigInt &b) const { return !(*this == b); }
+    bool operator>(const BigInt &b) const { return b < *this; }
+    bool operator<=(const BigInt &b) const { return !(b < *this); }
+    bool operator>=(const BigInt &b) const { return !(*this < b); }
+#ifdef __cpp_impl_three_way_comparison
+    strong_ordering operator<=>(const BigInt &b) const {
+        if (*this == b)
+            return strong_ordering::equal;
+        return *this < b ? strong_ordering::less : strong_ordering::greater;
+    }
+#endif
 
     friend BigInt operator+(const BigInt &a, const BigInt &b) {
         BigInt out;

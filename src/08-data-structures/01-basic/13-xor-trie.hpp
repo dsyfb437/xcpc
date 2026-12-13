@@ -1,7 +1,9 @@
 /**
  * @brief 可删除 01-Trie
  * @complexity 单次 O(32)
- * @index 无符号 32 位，可重复，返回异或值，空集返回 nullopt。删除不回收节点
+ * @index 无符号 32 位整数，允许重复
+ * @usage XorTrie t; t.insert(x); t.erase(x); t.best(y) 查最大异或值。
+ * @pitfall 空集查询返回 nullopt。删除不回收节点。
  */
 #pragma once
 #include <bits/stdc++.h>

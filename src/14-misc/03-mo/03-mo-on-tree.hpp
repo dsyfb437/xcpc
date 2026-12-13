@@ -18,7 +18,7 @@ inline vector<int> mo_tree_path_distinct(const vector<vector<int>> &g,
     int n = (int)g.size();
     if (n == 0)
         return {};
-    int levels = bit_width((unsigned)n);
+    int levels = (n ? 32 - __builtin_clz(unsigned(n)) : 0);
     vector<vector<int>> parent(levels, vector<int>(n));
     vector<int> depth(n), in(n), out(n), euler, stack = {0};
     while (!stack.empty()) {

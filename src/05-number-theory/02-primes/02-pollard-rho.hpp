@@ -37,7 +37,7 @@ inline bool prime(ull n) {
         if (n % p == 0)
             return n == p;
 
-    int s = countr_zero(n - 1);
+    int s = __builtin_ctzll(n - 1);
     ull d = (n - 1) >> s;
     for (ull a : bases) {
         ull x = 1;

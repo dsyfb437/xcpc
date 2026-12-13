@@ -1,7 +1,10 @@
 /**
  * @brief 二维前缀和与二维差分
  * @complexity 构建 O(nm)，修改或查询 O(1)
- * @index 矩阵 0-based，行列均左闭右开，累加及中间值不溢出 ll
+ * @index 矩阵 0-based，行列均左闭右开
+ * @usage GridSum p(a); ll s = p.sum(x1,y1,x2,y2);
+ *   GridDiff d(n,m); d.add(x1,y1,x2,y2,v); auto b = d.values();
+ * @pitfall 累加及中间值不能溢出 ll。
  */
 #pragma once
 #include <bits/stdc++.h>

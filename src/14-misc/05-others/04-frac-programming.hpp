@@ -24,7 +24,7 @@ inline ld max_k_ratio(const vector<ld> &value, const vector<ld> &weight, int k) 
     ld l = *low, r = *high;
 
     for (int step = 0; step < 80; step++) {
-        ld x = midpoint(l, r);
+        ld x = (l / 2 + r / 2);
         if (x == l || x == r)
             break;
         for (int i = 0; i < n; i++)
@@ -39,5 +39,5 @@ inline ld max_k_ratio(const vector<ld> &value, const vector<ld> &weight, int k) 
         else
             r = x;
     }
-    return midpoint(l, r);
+    return (l / 2 + r / 2);
 }

@@ -23,7 +23,7 @@ inline void fft_transform(vector<complex<ld>> &a, bool inverse) {
             swap(a[i], a[j]);
     }
     for (int len = 2; len <= n; len *= 2) {
-        ld angle = 2 * numbers::pi_v<ld> / len;
+        ld angle = 2 * acosl(-1.L) / len;
         auto root = polar(1.L, inverse ? -angle : angle);
         for (int i = 0; i < n; i += len) {
             complex<ld> w = 1;
@@ -44,7 +44,8 @@ inline vector<ll> fft_multiply(const vector<ll> &a, const vector<ll> &b) {
     if (a.empty() || b.empty())
         return {};
     int size = (int)(a.size() + b.size() - 1);
-    int n = (int)bit_ceil((unsigned)size);
+    int n = 1;
+    while (n < size) n *= 2;
     vector<complex<ld>> x(n), y(n);
     for (int i = 0; i < (int)a.size(); i++)
         x[i] = (ld)a[i];

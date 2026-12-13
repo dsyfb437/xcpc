@@ -21,7 +21,7 @@ struct LCA {
     vector<int> dep;
 
     LCA(const vector<vector<int>> &g, int root = 1)
-        : n((int)g.size() - 1), LOG(bit_width(static_cast<unsigned>(n))),
+        : n((int)g.size() - 1), LOG(n ? 32 - __builtin_clz(unsigned(n)) : 0),
           up(LOG, vector<int>(n + 1)), dep(n + 1) {
         vector<int> order{root};
         for (int i = 0; i < n; i++) {

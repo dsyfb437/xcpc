@@ -116,6 +116,11 @@ assert(chirp_z({}, 4, 3, 4) == vector<int>(4, 0));
 assert(chirp_z({}, 4, 0, 4) == vector<int>(4, 0));
 assert(chirp_z({1, 2, 3}, 4, 0, 1) == vector<int>({57}));
 assert(chirp_z({1, 2, 3}, 4, 0, 4) == vector<int>({57, 1, 1, 1}));
+for (ll cost : {LLONG_MIN, -1LL, 0LL, 1LL, LLONG_MAX}) {
+    MCMF f(2);
+    f.add_edge(1, 2, 1, cost);
+    assert(f.flow(1, 2) == make_pair(1LL, cost));
+}
 for (ll sign : {-1LL, 1LL}) {
     MCMF f(7);
     for (int i = 1; i <= 6; ++i)

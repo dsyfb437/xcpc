@@ -25,6 +25,33 @@ for(int n=1;n<=120;n++){
     sort(ref.begin(),ref.end(),[&](int i,int j){return lexicographical_compare(v.begin()+i,v.end(),v.begin()+j,v.end());});
     assert(sa==ref);
 }
+int text[] = {2, 1, 2, 1, 0};
+assert(suffix_array_inplace(text) == vector<ull>({4, 3, 1, 2, 0}));
+assert(suffix_array_inplace({}).empty());
+#if __cplusplus >= 202002L
+assert(suffix_array_inplace(span<const int>(text).subspan(1)) ==
+       vector<ull>({3, 2, 0, 1}));
+#endif
+for (int n : {1, 2, 3, 7, 8, 9, 31, 32, 33}) {
+    vector<vector<int>> tree(n + 1);
+    for (int v = 2; v <= n; v++) {
+        tree[v / 2].push_back(v);
+        tree[v].push_back(v / 2);
+    }
+    vector<ll> weight(n + 1);
+    DynamicIndependentSet cur(tree, weight);
+    for (int i = 0; i < 80; i++) {
+        int u = pick(1, n);
+        weight[u] = pick(-50, 50);
+        cur.set(u, weight[u]);
+        vector<ll> no(n + 1), yes = weight;
+        for (int v = n; v > 1; v--) {
+            no[v / 2] += max(no[v], yes[v]);
+            yes[v / 2] += no[v];
+        }
+        assert(cur.answer() == max(no[1], yes[1]));
+    }
+}
 vector<vector<int>> g={{},{2},{1,3},{2,4},{3}};
 LCA t(g,1);
 auto ans=path_intersection(t,1,3,2,4);

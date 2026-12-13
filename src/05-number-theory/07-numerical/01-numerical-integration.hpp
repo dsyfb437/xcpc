@@ -18,7 +18,7 @@ ld adaptive_simpson(F f, ld l, ld r, ld eps = 1e-10L, int max_depth = 24) {
         return 0;
     auto estimate = [](ld a, ld b, ld fa, ld fm, ld fb) {
         // 先求 Simpson 加权平均；区间长度溢出时改用半段长度。
-        ld average = lerp(midpoint(fa, fb), fm, 2.L / 3);
+        ld average = fa / 6 + fb / 6 + fm * (2.L / 3);
         ld width = b - a;
         if (isfinite(width))
             return width * average;
@@ -26,10 +26,10 @@ ld adaptive_simpson(F f, ld l, ld r, ld eps = 1e-10L, int max_depth = 24) {
     };
     auto dfs = [&](auto &&self, ld a, ld b, ld fa, ld fm, ld fb, ld whole, ld tol,
                    int depth) -> ld {
-        ld m = midpoint(a, b);
+        ld m = (a / 2 + b / 2);
         if (m == a || m == b)
             return whole;
-        ld fl = f(midpoint(a, m)), fr = f(midpoint(m, b));
+        ld fl = f((a / 2 + m / 2)), fr = f((m / 2 + b / 2));
         ld left = estimate(a, m, fa, fl, fm);
         ld right = estimate(m, b, fm, fr, fb);
         ld delta = left + right - whole;
@@ -38,6 +38,6 @@ ld adaptive_simpson(F f, ld l, ld r, ld eps = 1e-10L, int max_depth = 24) {
         return self(self, a, m, fa, fl, fm, left, tol / 2, depth - 1) +
                self(self, m, b, fm, fr, fb, right, tol / 2, depth - 1);
     };
-    ld fl = f(l), fm = f(midpoint(l, r)), fr = f(r);
+    ld fl = f(l), fm = f((l / 2 + r / 2)), fr = f(r);
     return dfs(dfs, l, r, fl, fm, fr, estimate(l, r, fl, fm, fr), eps, max_depth);
 }

@@ -1,11 +1,11 @@
 /**
  * @brief 三分
  * @complexity O(log n · f) 或者 O(100 · f)
- * 
+ *
  * @idea 单峰函数求最大值，f 先增后减。求最小值就把比较反过来。整数版最后至多剩 4 个点暴力扫；实数版迭代 100 次。
  * @usage 例：`ll pos = ternary_max(0, n, [&](ll x) { return f(x); });`
  * @pitfall 函数有平台（连续相等）时三分可能失效，用之前先确认严格单峰。
- * 
+ *
  * @verified
  */
 #pragma once
@@ -38,12 +38,12 @@ template <class F> ll ternary_max(ll lo, ll hi, F f) {
 // 实数单峰最大值的横坐标。
 template <class F> ld ternary_max_real(ld lo, ld hi, F f) {
     for (int i = 0; i < 100; i++) {
-        ld m1 = lerp(lo, hi, 1.L / 3);
-        ld m2 = lerp(lo, hi, 2.L / 3);
+        ld m1 = lo * (2.L / 3) + hi / 3;
+        ld m2 = lo / 3 + hi * (2.L / 3);
         if (f(m1) < f(m2))
             lo = m1;
         else
             hi = m2;
     }
-    return midpoint(lo, hi);
+    return lo / 2 + hi / 2;
 }

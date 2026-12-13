@@ -1,7 +1,9 @@
 /**
  * @brief 0-1 BFS
  * @complexity O(n+m)
- * @index 点 1-based，g[u] 存 {v,w}，不可达为 -1
+ * @index 点 1-based
+ * @usage auto d = zero_one_bfs(g, s); // g[u] 存 {v,w}，不可达为 -1
+ * @pitfall 边权只能是 0 或 1。
  */
 #pragma once
 #include <bits/stdc++.h>

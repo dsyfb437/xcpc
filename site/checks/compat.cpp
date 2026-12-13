@@ -8,6 +8,10 @@ for (int trial=0; trial<2000; ++trial) {
     Fraction f(a,b),g(b,a+1);
     assert((f<g)==(a*(a+1)<b*b));
     assert(f+g-g==f && f<=f && !(f!=f));
+#ifdef __cpp_impl_three_way_comparison
+    assert((x <=> y) == (a <=> b));
+    assert((f <=> g) == (a*(a+1) <=> b*b));
+#endif
 }
 assert(BigInt("99999999999999999999999")>BigInt("10000000000000000000"));
 assert(lte_difference(3,1,2,2)==3);
@@ -18,6 +22,16 @@ assert(sum_unrolled({1,2,3,4,5,6,7})==28);
 assert(kahan_sum({1.,2.,3.})==6.);
 vector<int> a{1,2,3,4,5};
 assert(reservoir_sample(a.begin(),a.end(),2,rng).size()==2);
+double decimals[] = {4., -2., 0.5};
+assert(kahan_sum(decimals) == 2.5);
+assert(sum_unrolled(array<int, 3>{2, 0, -1}) == 1);
+#if __cplusplus >= 202002L
+assert(sum_unrolled(span<const int>(a).subspan(1)) == 14);
+assert(kahan_sum(span<const double>(decimals).first(2)) == 2.);
+istringstream input("4 7 9");
+auto stream = views::istream<int>(input);
+assert(reservoir_sample(stream.begin(), stream.end(), 5, rng) == vector<int>({4,7,9}));
+#endif
 assert(simulated_annealing(10,10,1.0,0.01,rng,[](int v,auto &){return v-1;},[](int x){return x*x;})==0);
 auto opt=[](ll p){
     __int128 score=0;

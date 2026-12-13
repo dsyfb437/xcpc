@@ -1,7 +1,9 @@
 /**
  * @brief 最大子段和与端点
  * @complexity O(n)，额外空间 O(1)
- * @index 非空数组，0-based，返回 {和,l,r}，区间 [l,r)，子段和不溢出 ll
+ * @index 数组 0-based，区间 [l,r)
+ * @usage auto [sum, l, r] = kadane(a);
+ * @pitfall 输入非空，子段和不能溢出 ll。
  */
 #pragma once
 #include <bits/stdc++.h>

@@ -46,10 +46,23 @@ class Fraction {
     ll num() const { return numerator; }
     ll den() const { return denominator; }
 
-    bool operator==(const Fraction &) const = default;
-    strong_ordering operator<=>(const Fraction &b) const {
-        return (Wide(num()) * b.den()) <=> (Wide(b.num()) * den());
+    bool operator==(const Fraction &b) const {
+        return num() == b.num() && den() == b.den();
     }
+    bool operator<(const Fraction &b) const {
+        return Wide(num()) * b.den() < Wide(b.num()) * den();
+    }
+    bool operator!=(const Fraction &b) const { return !(*this == b); }
+    bool operator>(const Fraction &b) const { return b < *this; }
+    bool operator<=(const Fraction &b) const { return !(b < *this); }
+    bool operator>=(const Fraction &b) const { return !(*this < b); }
+#ifdef __cpp_impl_three_way_comparison
+    strong_ordering operator<=>(const Fraction &b) const {
+        if (*this == b)
+            return strong_ordering::equal;
+        return *this < b ? strong_ordering::less : strong_ordering::greater;
+    }
+#endif
 
     friend Fraction operator+(const Fraction &a, const Fraction &b) {
         Wide n = Wide(a.num()) * b.den() + Wide(b.num()) * a.den();

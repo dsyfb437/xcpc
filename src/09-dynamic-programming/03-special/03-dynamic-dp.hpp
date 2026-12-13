@@ -58,9 +58,11 @@ class DynamicIndependentSet {
   public:
     DynamicIndependentSet(const vector<vector<int>> &g, const vector<ll> &weight,
                           int root = 1)
-        : root(root), base((int)bit_ceil((unsigned)g.size() - 1)), parent(g.size()),
-          head(g.size()), position(g.size()), end(g.size()), weight(weight),
-          local(g.size()), segment(2 * base, identity()) {
+        : root(root), base(1), parent(g.size()), head(g.size()), position(g.size()),
+          end(g.size()), weight(weight), local(g.size()) {
+        while (base < (int)g.size() - 1)
+            base *= 2;
+        segment.assign(2 * base, identity());
         vector<int> order{root}, size(g.size(), 1), heavy(g.size());
         size[0] = 0;
         for (int i = 0; i < (int)order.size(); i++) {

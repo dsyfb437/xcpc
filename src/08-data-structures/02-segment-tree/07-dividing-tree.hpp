@@ -18,9 +18,11 @@ struct DividingTree {
     vector<ll> sorted;
 
     explicit DividingTree(vector<ll> a)
-        : n((int)a.size()), values(bit_width((unsigned)n) + 1, vector<ll>(n)),
-          prefix(values.size(), vector<int>(n)), sorted(a) {
+        : n((int)a.size()), sorted(a) {
         assert(n > 0);
+        int levels = 1 + (32 - __builtin_clz(unsigned(n)));
+        values.assign(levels, vector<ll>(n));
+        prefix.assign(levels, vector<int>(n));
         sort(sorted.begin(), sorted.end());
         values[0] = move(a);
         auto build = [&](auto &&self, int depth, int l, int r) -> void {

@@ -25,7 +25,7 @@ State simulated_annealing(State current, int steps, double start_temp,
 
     for (int step = 0; step < steps; step++) {
         double ratio = steps == 1 ? 0.0 : double(step) / (steps - 1);
-        double temperature = exp(lerp(log_start, log_end, ratio));
+        double temperature = exp((1 - ratio) * log_start + ratio * log_end);
         State candidate = neighbor(as_const(current), rng);
         auto candidate_cost = cost(as_const(candidate));
         ld increase = (ld)candidate_cost - current_cost;

@@ -16,7 +16,7 @@ enum class FwtOp { and_op, or_op, xor_op };
 inline void fwt(vector<int> &a, FwtOp op, bool inverse) {
     constexpr int mod = 998244353, half = (mod + 1) / 2;
     int n = (int)a.size();
-    assert(has_single_bit((unsigned)n));
+    assert(n > 0 && (n & (n - 1)) == 0);
     for (int len = 1; len < n; len *= 2)
         for (int i = 0; i < n; i += 2 * len)
             for (int j = 0; j < len; j++) {

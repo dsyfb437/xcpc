@@ -17,9 +17,9 @@ using ll = long long;
 struct FastInput {
     explicit FastInput(FILE *file = stdin) : file(file) {}
 
-    template <integral T>
-        requires(!same_as<T, bool>) bool
-    read(T &result) {
+    template <class T,
+              enable_if_t<is_integral_v<T> && !is_same_v<T, bool>, int> = 0>
+    bool read(T &result) {
         int c = get();
         while (c != EOF && c <= ' ')
             c = get();
@@ -81,8 +81,8 @@ struct FastOutput {
     FastOutput &operator=(const FastOutput &) = delete;
     ~FastOutput() { flush(); }
 
-    template <integral T>
-        requires(!same_as<T, bool>)
+    template <class T,
+              enable_if_t<is_integral_v<T> && !is_same_v<T, bool>, int> = 0>
     void write(T value, char separator = '\n') {
         char digits[numeric_limits<T>::digits10 + 3];
         auto [end, error] = to_chars(digits, digits + sizeof digits, value);

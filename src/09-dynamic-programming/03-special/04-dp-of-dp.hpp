@@ -39,7 +39,7 @@ inline vector<int> lcs_length_counts(string_view pattern, string_view alphabet,
 
     vector<int> answer(n + 1);
     for (unsigned mask = 0; mask < states; mask++) {
-        int count = popcount(mask);
+        int count = __builtin_popcountll(mask);
         answer[count] = (answer[count] + (ll)dp[mask]) % mod;
     }
     return answer;

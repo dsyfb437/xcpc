@@ -21,7 +21,7 @@ struct Workspace {
     static constexpr ull type_bit = ull{1} << 63;
     static constexpr ull data_mask = (type_bit - 1) & ~low_mask;
 
-    span<const int> text;
+    const int *text;
     vector<ull> sa;
     int n;
     // source < 0 读原串，否则读 sa[source...] 的高位。
@@ -158,16 +158,17 @@ struct Workspace {
 };
 } // namespace inplace_sa_detail
 
-inline vector<ull> suffix_array_inplace(span<const int> text) {
-    if (text.empty())
+template <class Seq = vector<int>>
+vector<ull> suffix_array_inplace(const Seq &text) {
+    if (std::empty(text))
         return {};
-    assert(text.size() <= size_t(numeric_limits<int>::max()));
-    int n = int(text.size());
-    assert(text.back() == 0);
+    assert(std::size(text) <= size_t(numeric_limits<int>::max()));
+    int n = int(std::size(text));
+    assert(text[n - 1] == 0);
     for (int i = 0; i + 1 < n; i++)
         assert(0 < text[i] && text[i] < n);
 
-    inplace_sa_detail::Workspace work{text, vector<ull>(n), n};
+    inplace_sa_detail::Workspace work{std::data(text), vector<ull>(n), n};
     while (work.n > 1)
         work.reduce();
     work.set_suffix(0, 0);

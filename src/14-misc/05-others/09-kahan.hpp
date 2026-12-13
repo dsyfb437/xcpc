@@ -11,7 +11,7 @@
 using namespace std;
 using ll = long long;
 
-inline double kahan_sum(span<const double> a) {
+template <class Seq = vector<double>> double kahan_sum(const Seq &a) {
     double sum = 0, lost = 0;
     for (double x : a) {
         double corrected = x - lost;

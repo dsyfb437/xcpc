@@ -25,7 +25,7 @@ struct Sequence {
     mt19937_64 rng{random_device{}()};
 
     int make_node(ll w) {
-        nodes.push_back({.weight = w, .maximum = w, .priority = rng(), .size = 1});
+        nodes.push_back({w, w, rng(), 0, 0, 1});
         return (int)nodes.size() - 1;
     }
 

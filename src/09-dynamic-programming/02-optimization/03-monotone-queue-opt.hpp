@@ -13,7 +13,10 @@ using ll = long long;
 
 inline __int128 bounded_knapsack(const vector<tuple<int, ll, int>> &items, int V) {
     vector<__int128> dp(V + 1);
-    for (auto [weight, value, limit] : items) {
+    for (const auto &item : items) {
+        int weight, limit;
+        ll value;
+        tie(weight, value, limit) = item;
         vector<__int128> next(V + 1);
         for (int r = 0; r < weight && r <= V; r++) {
             auto score = [&](int j) {

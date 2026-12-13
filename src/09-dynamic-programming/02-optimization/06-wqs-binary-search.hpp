@@ -17,7 +17,7 @@ optional<__int128> wqs_max_exact(int k, ll low, ll high, Solve solve) {
     if (low > high || solve(low).second < k || solve(high).second > k)
         return nullopt;
     while (low < high) {
-        ll mid = midpoint(high, low);
+        ll mid = ll((__int128)high - ((__int128)high - low) / 2);
         if (solve(mid).second >= k)
             low = mid;
         else

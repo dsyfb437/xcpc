@@ -24,10 +24,12 @@ template <class T, class Op> struct SqrtTree {
     vector<int> layer_at;
 
     SqrtTree(vector<T> a, T identity, Op op)
-        : n((int)a.size()), length((int)bit_ceil((unsigned)n)), identity(identity),
-          op(move(op)), values(move(a)), layer_at(bit_width((unsigned)length)) {
+        : n((int)a.size()), identity(identity), op(move(op)), values(move(a)) {
+        int bits = n <= 1 ? 0 : 32 - __builtin_clz(unsigned(n - 1));
+        length = 1 << bits;
         values.resize(length, identity);
-        for (int bits = (int)layer_at.size() - 1; bits > 0;) {
+        layer_at.resize(bits + 1);
+        while (bits > 0) {
             int small = (bits + 1) / 2;
             if (bits == 1)
                 small = 0;
@@ -63,7 +65,7 @@ template <class T, class Op> struct SqrtTree {
             return identity;
         if (l == --r)
             return values[l];
-        const auto &s = layers[layer_at[bit_width((unsigned)(l ^ r))]];
+        const auto &s = layers[layer_at[32 - __builtin_clz(unsigned(l ^ r))]];
         int base = l / s.segment;
         int a = l % s.segment / s.block, b = r % s.segment / s.block;
         T result = s.suffix[l];

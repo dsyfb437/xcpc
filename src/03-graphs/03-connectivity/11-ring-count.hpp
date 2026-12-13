@@ -26,7 +26,7 @@ inline ull count_simple_cycles(const vector<vector<int>> &adj) {
                 auto ways = dp[mask][u];
                 if (!ways)
                     continue;
-                if (popcount((unsigned)mask) >= 2 && adj[s + 1 + u][s])
+                if (__builtin_popcountll((unsigned)mask) >= 2 && adj[s + 1 + u][s])
                     total += ways;
                 for (int v = 0; v < k; v++)
                     if (!(mask >> v & 1) && adj[s + 1 + u][s + 1 + v])

@@ -3,7 +3,7 @@
  * @complexity 单次 O(log^2 n)
  * @index x 为 0-based，矩形半开
  * @idea 外层按 x 更新树状数组，每个外层节点把可能出现的 y 离散化，维护一棵内层树状数组。
- * @usage Fenwick2D t(nx,points); t.add(x,y,delta); t.sum(x1,y1,x2,y2) 查矩形和。
+ * @usage OfflineFenwick2D t(nx,points); t.add(x,y,delta); t.sum(x1,y1,x2,y2) 查矩形和。
  * @pitfall 建树时列出所有会修改的坐标，初值为零。修改点的 x 在 [0,nx)，查询端点在 [0,nx]。
  *          y 可为任意 int；维护的块和、前缀和及计算中间值须放进 long long。
  */
@@ -12,12 +12,12 @@
 using namespace std;
 using ll = long long;
 
-struct Fenwick2D {
+struct OfflineFenwick2D {
     int n;
     vector<vector<int>> ys;
     vector<vector<ll>> bit;
 
-    Fenwick2D(int n, const vector<pair<int, int>> &points)
+    OfflineFenwick2D(int n, const vector<pair<int, int>> &points)
         : n(n), ys(n + 1), bit(n + 1) {
         for (auto [x, y] : points)
             for (int i = x + 1; i <= n; i += i & -i)

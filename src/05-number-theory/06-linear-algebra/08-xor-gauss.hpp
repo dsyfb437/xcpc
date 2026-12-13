@@ -1,7 +1,9 @@
 /**
  * @brief 异或高斯消元
- * @complexity O(mn·⌈W/w⌉)，W 为位集宽度，w 为机器字长
- * @index m 行，n 个未知量，下标 0..n-1，第 n 列为常数。无解返回 nullopt，否则给秩和一组解，自由元为 0
+ * @complexity O(m n ceil(W / w))
+ * @index m 行，变量编号 0..n-1，第 n 列为常数项
+ * @usage xor_gauss(a, n) 返回秩和一组解，自由元取 0。无解返回 nullopt。
+ * @pitfall 位集宽度 W 至少为 n+1，w 为机器字长。
  */
 #pragma once
 #include <bits/stdc++.h>

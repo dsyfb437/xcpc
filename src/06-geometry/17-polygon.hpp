@@ -1,7 +1,10 @@
 /**
  * @brief 多边形面积与点包含
  * @complexity O(n)
- * @index 简单多边形，整数坐标绝对值 ≤ 10^12。面积有向且放大两倍。点判定为外 -1、边界 0、内 1
+ * @index 简单多边形，顶点按边界顺序给出
+ * @usage polygon_area2(p) 返回有向面积的两倍。
+ *   in_polygon(p, q) 返回 -1（外部）、0（边界）或 1（内部）。
+ * @pitfall 整数坐标绝对值不超过 10^12。
  */
 #pragma once
 #include <bits/stdc++.h>

@@ -11,16 +11,16 @@
 using namespace std;
 using ll = long long;
 
-inline ll sum_unrolled(span<const int> a) {
+template <class Seq = vector<int>> ll sum_unrolled(const Seq &a) {
     ll s0 = 0, s1 = 0, s2 = 0, s3 = 0;
     size_t i = 0;
-    for (; a.size() - i >= 4; i += 4) {
+    for (; std::size(a) - i >= 4; i += 4) {
         s0 += a[i];
         s1 += a[i + 1];
         s2 += a[i + 2];
         s3 += a[i + 3];
     }
-    for (; i < a.size(); i++)
+    for (; i < std::size(a); i++)
         s0 += a[i];
     return s0 + s1 + s2 + s3;
 }

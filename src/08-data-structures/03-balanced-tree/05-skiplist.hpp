@@ -42,7 +42,8 @@ struct SkipList {
             nodes[u].count++;
             return;
         }
-        int height = min(levels, 1 + countr_one(rng()));
+        ull bits = ~rng() | (1ULL << (levels - 1));
+        int height = 1 + __builtin_ctzll(bits);
         u = (int)nodes.size();
         nodes.push_back({key, 1, vector<int>(height)});
         for (int k = 0; k < height; k++) {
