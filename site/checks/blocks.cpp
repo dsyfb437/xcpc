@@ -23,7 +23,7 @@ for(int rep=0;rep<1200;rep++){
             int pos=pick(0,v.size()-1);list.erase(pos);v.erase(v.begin()+pos);
         }
     }
-    assert(list.size()==v.size());
+    assert(list.size()==int(v.size()));
     if(!v.empty()){int pos=pick(0,v.size()-1);assert(list.at(pos)==v[pos]);}
 }
 OfflineFenwick2D ft(5,{{0,1},{2,3},{4,5}});ft.add(0,1,7);ft.add(2,3,-2);ft.add(4,5,10);

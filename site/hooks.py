@@ -18,15 +18,9 @@ FRAGMENTS = SITE / ".cache" / "fragments"
 sys.path.insert(0, str(SITE))
 try:
     from paint_hook import ink
-    from programs import INCLUDED_BY, complete, fast_multi
+    from programs import INCLUDED_BY, complete, fast_multi, fragment
 finally:
     sys.path.pop(0)
-
-COMMON = {
-    "#pragma once", "#include <bits/stdc++.h>", "using namespace std;",
-    "using ll = long long;", "using ull = unsigned long long;",
-    "using ld = long double;", "using pii = pair<int, int>;",
-}
 
 # Keep the first shortcuts usable without a second request. The order here
 # also determines the defaults when the reader hasn't saved any favorites.
@@ -34,22 +28,6 @@ QUICK = (
     "dsu", "fenwick", "segment-tree", "affine", "tree-path-sum", "lca",
     "dijkstra", "modint", "combination", "ntt", "int128", "fast-io",
 )
-
-
-def fragment(source, slug):
-    body = re.sub(r"^/\*\*.*?\*/\s*", "", source, count=1, flags=re.S).strip()
-    if slug == "template":
-        if body.count("void solve() {}") != 1 or "int main()" not in body:
-            raise ValueError("The submission template needs exactly one solve() placeholder")
-        return body + "\n"
-
-    # Keep algorithm-specific declarations and GNU extension headers.
-    code = "\n".join(line for line in body.splitlines() if line.rstrip() not in COMMON).strip()
-    if not code or "bits/stdc++.h" in code or "using namespace std;" in code:
-        raise ValueError(f"Check the preamble of {slug}")
-    if re.search(r"(?m)^(?:int main|void solve)\s*\(\s*\)\s*\{", code):
-        raise ValueError(f"Unexpected entry point in {slug}")
-    return code + "\n"
 
 
 def asset(files, config, name, suffix, contents):
@@ -113,7 +91,7 @@ def on_post_build(config, **kwargs):
     # Pages uploads only after the strict MkDocs build has succeeded.
     if os.environ.get("GITHUB_ACTIONS") == "true":
         subprocess.run(
-            [sys.executable, str(SITE / "verify.py"), config.site_dir],
+            [sys.executable, str(SITE / "verify.py"), "--site", config.site_dir, "--standalone"],
             cwd=SITE,
             check=True,
         )

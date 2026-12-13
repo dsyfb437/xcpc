@@ -15,7 +15,7 @@ for(int n=2;n<=3000;n++){
     }
 }
 for(int m=2;m<=30;m++)for(int a=0;a<m;a++)for(int b=0;b<m;b++){
-    int k=-1,v=1;ll sum=0;
+    int k=-1,v=1;ull sum=0;
     for(int i=0;i<=m;i++){if(v==b&&k<0)k=i;v=v*a%m;sum+=(a*i+b)/m;}
     assert(discrete_log(a,b,m)==k&&floor_sum(m+1,m,a,b)==sum);
 }

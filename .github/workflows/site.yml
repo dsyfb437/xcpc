@@ -3,30 +3,81 @@ on:
   push:
     branches: [main]
     paths: ['site/**', 'src/**', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', 'src/**', '.github/workflows/site.yml']
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+  site:
+    name: 离线验证和站点构建
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: site
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv run --locked mkdocs build --strict
-      - uses: actions/configure-pages@v5
+      - name: 检查验证脚本
+        run: python3 -m unittest checks.test_runner
+      # The MkDocs hook verifies the real copy targets under both language standards.
+      - name: 构建网页并验证复制代码
+        run: uv run --locked mkdocs build --strict
+      - name: 大规模数据和 NetworkX 对照
+        run: uv run --locked --group stress python verify.py --suite stress --std both
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: site/site
+
+  coverage:
+    name: 检查声明的算法有实际执行
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site/verify.py --coverage --std 20 --timeout 240
+
+  sanitize:
+    name: 内存和未定义行为检查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site/verify.py --sanitize --std 20 --timeout 240
+
+  library:
+    name: Library Checker ${{ matrix.part }}/4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: 生成并校验官方数据，编译适配器，运行官方判题器
+        run: python3 site/verify.py --suite library --std both --shard ${{ matrix.part }} 4 --jobs 3 -v
+
+  deploy:
+    needs: [site, coverage, sanitize, library]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - id: deploy
         uses: actions/deploy-pages@v4

@@ -6,7 +6,7 @@ for(int rep=0;rep<2200;rep++){
     int u=pick(1,n),v=pick(1,n),w=pick(1,30);
     if(u==v)continue;
     auto walk=[&](int start){
-        vector<int> d(n+1,-1),xr(n+1);
+        vector<int> d(n+1,-1);vector<ull> xr(n+1);
         d[start]=0;xr[start]=val[start];queue<int> q;q.push(start);
         while(!q.empty()){
             int x=q.front();q.pop();
@@ -53,7 +53,7 @@ for(int rep=0;rep<60;rep++){
 FingerTree<int> ft;
 for(int i=0;i<300;i++)ft=ft.push_back(i);
 for(int pos=0;pos<=300;pos++){
-    auto [x,y]=ft.split(pos);assert(x.size()==pos&&y.size()==300-pos);
+    auto [x,y]=ft.split(pos);assert(int(x.size())==pos&&int(y.size())==300-pos);
     auto z=y.concat(x);assert(z.at(0)==pos%300&&z.at(299)==(pos+299)%300);
 }
 assert(ft.pop_front().at(0)==1&&ft.pop_back().size()==299&&ft.at(0)==0);

@@ -8,7 +8,7 @@
 
 ## 本地预览
 
-在 `site/` 下运行 `uv run --locked mkdocs serve`。发布前运行 `uv run --locked mkdocs build --strict`，再运行 `uv run --locked python verify.py`（需要 g++）。修改 `site/` 或 `src/` 并推送到 `main` 后，仓库中的 `.github/workflows/site.yml` 会更新 GitHub Pages。
+在 `site/` 下运行 `uv run --locked mkdocs serve`。发布前运行 `uv run --locked mkdocs build --strict`，再运行 `python3 verify.py --site site --standalone`（需要 g++）。
 
 ## 章节和导航
 
@@ -28,6 +28,6 @@
 
 ## 发布检查
 
-将用例写在 `checks/*.cpp`，首行注释用空格分隔本组调用的模板短名。用例用 `assert` 比较预期结果，可使用固定种子的 `pick(l, r)` 生成闭区间内的随机整数。每个短名至少要有一组用例。
+在 `site/` 下运行 `python3 verify.py dsu --list -v` 查看并查集关联的测试和例题，运行 `python3 verify.py dsu --std both` 从源码做离线检查。新增模板、复现失败输入和运行完整题库的命令见[验证模板](checks/README.md)。
 
-GitHub Actions 构建完成前，`hooks.py` 会调用 `verify.py`。它核对首页常用模板、独立页、章节页、源码索引与提交程序摘要，检查测试覆盖清单，再分别用 GNU++20、GNU++17 编译并运行每组用例及合并后的完整程序。测试未通过时构建失败，Pages 保留上次发布的版本。用例和运行记录不会打包到网站。
+GitHub Actions 构建时，`hooks.py` 从真实网页提取代码，核对常用区、独立页、章节页、源码索引、下载文件和完整程序摘要，再用 GNU++20 与 GNU++17 分别编译并运行。离线测试、压力测试、覆盖检查、内存与未定义行为检查、Library Checker 全部通过后，主分支才会更新 GitHub Pages。用例和运行记录不会打包到网站。

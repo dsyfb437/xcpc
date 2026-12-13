@@ -7,7 +7,7 @@ auto check=[&](auto &tree,auto ref){
         int k=pick(1,ref.size()+1);
         assert(tree.count_less(x)==distance(ref.begin(),ref.lower_bound(x)));
         auto val=tree.kth(k);
-        if(k>ref.size())assert(!val);
+        if(k>int(ref.size()))assert(!val);
         else assert(val&&*val==*next(ref.begin(),k-1));
     }
 };

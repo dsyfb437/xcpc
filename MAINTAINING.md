@@ -326,6 +326,10 @@ python3 print.py --check
 
 如果新增模板，应将其纳入同一套检查流程，不应通过特殊处理绕过编译检查。
 
+### 7.3 正确性检查
+
+在 `site/checks/` 中补齐基础用例和独立对照，按[验证模板](site/checks/README.md)运行。可以用 `python3 site/verify.py dsu --list -v` 查看并查集对应的自测、经典题和 Library Checker 题目。更改实现后先从源码复测，再核对网页复制内容。打印稿的 `@verified` 仍需人工审阅。
+
 ## 8. 模板维护流程
 
 新增或修改算法模板时，遵循以下流程：
@@ -336,7 +340,7 @@ python3 print.py --check
 4. 实现自包含的算法代码。
 5. 检查接口、复杂度、边界条件及适用范围。
 6. 使用 `clang-format` 整理代码。
-7. 执行 `python3 print.py --check`。
+7. 执行 `python3 print.py --check` 和第 7.3 节的正确性检查。
 8. 完成审阅后添加 `@verified`。
 
 ## 9. 维护原则

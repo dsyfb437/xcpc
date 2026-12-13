@@ -1,4 +1,11 @@
 """Build the same copy targets as the browser from the public fragments."""
+import re
+
+COMMON = {
+    "#pragma once", "#include <bits/stdc++.h>", "using namespace std;",
+    "using ll = long long;", "using ull = unsigned long long;",
+    "using ld = long double;", "using pii = pair<int, int>;",
+}
 
 PLACEHOLDER = "void solve() {}"
 # A selected fragment is redundant if one of the fragments on the right is selected.
@@ -14,6 +21,22 @@ INCLUDED_BY = {
     "rotating-calipers": ["diameter"],
     "rollback-dsu": ["time-connectivity"],
 }
+
+
+def fragment(source, slug):
+    body = re.sub(r"^/\*\*.*?\*/\s*", "", source, count=1, flags=re.S).strip()
+    if slug == "template":
+        if body.count("void solve() {}") != 1 or "int main()" not in body:
+            raise ValueError("The submission template needs exactly one solve() placeholder")
+        return body + "\n"
+
+    # Keep algorithm-specific declarations and GNU extension headers.
+    code = "\n".join(line for line in body.splitlines() if line.rstrip() not in COMMON).strip()
+    if not code or "bits/stdc++.h" in code or "using namespace std;" in code:
+        raise ValueError(f"Check the preamble of {slug}")
+    if re.search(r"(?m)^(?:int main|void solve)\s*\(\s*\)\s*\{", code):
+        raise ValueError(f"Unexpected entry point in {slug}")
+    return code + "\n"
 
 
 def complete(frame, parts, fast=False):

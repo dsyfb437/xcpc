@@ -15,7 +15,7 @@ for(int p:{2,3,5,7,11,19,41,79}){
     }
     int gen=primitive_root_prime(p),v=1;set<int> all;
     for(int i=1;i<p;i++)v=v*gen%p,all.insert(v);
-    assert(all.size()==p-1&&v==1);
+    assert(int(all.size())==p-1&&v==1);
     for(int k=1;k<12;k++)for(int a=-2;a<p;a++){
         vector<int> exp;
         for(int x=0;x<p;x++){

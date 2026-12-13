@@ -14,7 +14,7 @@ for(int i=1;i<=N;i++){
     ps+=phi[i];ms+=mu[i];
     assert(ds.phi(i)==ps&&ds.mu(i)==ms);
     if(i<=100||i%13==0)for(int mod:{97,1000,P}){
-        auto f=[](ll p,int e,ll pe){return pe-pe/p;};
+        auto f=[](ll p,int,ll pe){return pe-pe/p;};
         assert(min25_sum(i,mod,{-1,1,0},f)==ps%mod);
         assert(zhouge_sum(i,mod,{-1,1,0},f)==ps%mod);
         int sq=0;
@@ -22,7 +22,7 @@ for(int i=1;i<=N;i++){
             bool free=true;for(int k=2;k*k<=j;k++)if(j%(k*k)==0)free=false;
             sq+=free;
         }
-        auto h=[](ll p,int e){return e==2?-1:0;};
+        auto h=[](ll,int e){return e==2?-1:0;};
         assert(powerful_sum(i,mod,[](ll x){return x;},h)==sq%mod);
     }
 }
@@ -38,7 +38,7 @@ for(int it=0;it<75;it++){
     vector<vector<ll>> a(n,vector<ll>(n));
     for(auto& row:a)for(auto& v:row)v=pick(-5,5);
     auto c=characteristic_polynomial(a,p);
-    assert(c.size()==n+1&&c.back()==1);
+    assert(int(c.size())==n+1&&c.back()==1);
     for(int x=0;x<=n;x++){
         vector<int> perm(n);iota(perm.begin(),perm.end(),0);
         ll det=0;

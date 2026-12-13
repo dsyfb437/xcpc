@@ -11,6 +11,8 @@ for (int trial=0; trial<2000; ++trial) {
 #ifdef __cpp_impl_three_way_comparison
     assert((x <=> y) == (a <=> b));
     assert((f <=> g) == (a*(a+1) <=> b*b));
+    assert((x <=> BigInt(x.str())) == 0);
+    assert((f <=> Fraction(2*a, 2*b)) == 0);
 #endif
 }
 assert(BigInt("99999999999999999999999")>BigInt("10000000000000000000"));

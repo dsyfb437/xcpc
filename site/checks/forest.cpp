@@ -64,7 +64,7 @@ for(int rep=0;rep<240;rep++){
     }
     auto centers=tree_centers(g);sort(centers.begin(),centers.end());assert(cent==centers);
     int total=0,answers=0;
-    DSUOnTree ds(g);ds.solve(root,[&](int u,int delta){total+=delta;},[&](int u){answers++;assert(total==sz[u]);});
+    DSUOnTree ds(g);ds.solve(root,[&](int,int delta){total+=delta;},[&](int u){answers++;assert(total==sz[u]);});
     assert(answers==n&&total==n);
     NearestMarked mark(g);vector<bool> used(n+1);
     assert(mark.nearest(1)==-1);
