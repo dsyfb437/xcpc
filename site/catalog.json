@@ -148,7 +148,7 @@
   ["ntt", "NTT 多项式卷积", "多项式", "卷积 多项式乘法 快速数论变换", "07-polynomials/01-transform/01-ntt.hpp", "e91d8dd664d0eb1cf320c4fc2e782c7ec5eedf4fe41cbf222ab1a559f1791b75"],
   ["fft", "FFT 整数卷积", "多项式", "快速傅里叶变换 卷积", "07-polynomials/01-transform/02-fft.hpp", "4144eee76e48a53015050456a0965528999ada960b21ae0bd79f8408de9a3305"],
   ["fwt", "快速沃尔什变换（AND / OR / XOR）", "多项式", "异或卷积 位运算卷积 沃尔什", "07-polynomials/01-transform/03-fwt.hpp", "ff5ec57ad302fe6a2580e9d5855ba9c354e36eb8cf59850f2eb8276c10b3c577"],
-  ["czt", "Chirp Z 变换（等比数列多点求值）", "多项式", "", "07-polynomials/01-transform/04-czt.hpp", "5557c5c9475bc28847cff930a3b5743a6c07aa57128a3395454f8972db730c21"],
+  ["czt", "Chirp Z 变换（等比数列多点求值）", "多项式", "", "07-polynomials/01-transform/04-czt.hpp", "33112ff797dec3100301580da5048c7ae0f63e4eb47b633ba90d020f58c872c9"],
   ["poly-inverse", "形式幂级数求逆", "多项式", "", "07-polynomials/02-fps/01-poly-inverse.hpp", "8c8764da091c808c0127340298cb357d2e90bdd2ec175770e208cf2404603240"],
   ["poly-log-exp", "形式幂级数 ln / exp", "多项式", "", "07-polynomials/02-fps/02-poly-log-exp.hpp", "5e1f0e10e9f169d3893513b10ea3cd436197465bd832282df262997fcc7723fd"],
   ["poly-sqrt", "形式幂级数开平方", "多项式", "", "07-polynomials/02-fps/03-poly-sqrt.hpp", "2e45e8284f05f923bb48a970c549878bfa9c3ecf31290a491c69ca0cc057b9ca"],

@@ -82,11 +82,11 @@ inline vector<int> multiply(vector<int> a, vector<int> b) {
 inline vector<int> chirp_z(const vector<int> &f, int a, int q, int m) {
     using namespace chirp_z_detail;
     int n = (int)f.size();
-    if (n == 0 || m == 0)
-        return vector<int>(m);
-    if (q == 0) {
-        // 首点为 a，其余点全为 0。
-        vector<int> answer(m, f[0]);
+    if (m == 0)
+        return {};
+    if (n == 0 || q == 0) {
+        // 空多项式恒为 0。q = 0 时只需单独计算首点 f(a)。
+        vector<int> answer(m, n ? f[0] : 0);
         ll first = 0;
         for (auto it = f.rbegin(); it != f.rend(); ++it)
             first = (first * a + *it) % mod;

@@ -111,6 +111,10 @@ g[1] = {{2, LLONG_MAX}, {3, 10}};
 g[2] = {{3, 1}};
 assert(kth_shortest(g, 1, 3, 1) == 10);
 assert(kth_shortest(g, 1, 3, 2) == -1);
+assert(chirp_z({1, 2, 3}, 4, 0, 0).empty());
+assert(chirp_z({}, 4, 3, 4) == vector<int>(4, 0));
+assert(chirp_z({}, 4, 0, 4) == vector<int>(4, 0));
+assert(chirp_z({1, 2, 3}, 4, 0, 1) == vector<int>({57}));
 assert(chirp_z({1, 2, 3}, 4, 0, 4) == vector<int>({57, 1, 1, 1}));
 for (ll sign : {-1LL, 1LL}) {
     MCMF f(7);
