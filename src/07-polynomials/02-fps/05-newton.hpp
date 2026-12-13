@@ -64,7 +64,8 @@ inline vector<int> multiply(vector<int> a, vector<int> b) {
                 answer[i + j] = (answer[i + j] + 1LL * a[i] * b[j]) % mod;
         return answer;
     }
-    int n = (int)bit_ceil((unsigned)size);
+    int n = 1;
+    while (n < size) n *= 2;
     assert(n <= (1 << 23));
     a.resize(n);
     b.resize(n);
