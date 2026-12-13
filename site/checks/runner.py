@@ -98,7 +98,7 @@ def program(code, test):
 }""",
         )
     prelude = '#ifdef NDEBUG\n#error "Template tests require assertions"\n#endif\n'
-    if "pragma" in test.keys:
+    if "pragma" in test.keys and test.kind in ("basic", "extra"):
         prelude += """
 XCPC_GCC_PUSH_O3
 int optimized_sum(int n) {
@@ -125,6 +125,8 @@ int pick(int a, int b) {{ return uniform_int_distribution<int>(a, b)({rng}); }}
             'assert(cin.eof() && "unconsumed problem input");\n'
         )
     solve = prelude + "void solve() {\n" + body + "}\n"
+    if "pragma" in test.keys and test.kind == "problem":
+        solve = "XCPC_GCC_PUSH_O3\n" + solve + "XCPC_GCC_POP_OPTIONS\n"
     return combine(code, test.keys).replace(PLACEHOLDER, solve)
 
 

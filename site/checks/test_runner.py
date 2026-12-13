@@ -32,6 +32,35 @@ class VerifierTests(TestCase):
         actual = {path.stem for path in folder.glob("*-*.py")}
         self.assertEqual(actual, {t.problem for t in self.tests if t.kind == "problem"})
 
+    def test_problem_map_covers_fragments(self):
+        linked = set()
+        for task in self.tests:
+            if task.kind == "problem":
+                self.assertRegex(task.body.splitlines()[0], r"^// .+ https://\S+$", task.label)
+            if task.kind in ("problem", "library"):
+                linked.update(task.keys)
+        self.assertEqual(linked, set(self.code) - {"template"})
+
+    def test_optimization_is_scoped_to_the_problem(self):
+        task = next(t for t in self.tests if t.kind == "problem" and "pragma" in t.keys)
+        source = runner.program(self.code, task)
+        start = source.index("\nXCPC_GCC_PUSH_O3\n")
+        end = source.index("\nXCPC_GCC_POP_OPTIONS\n")
+        self.assertIn("void solve()", source[start:end])
+        self.assertLess(end, source.index("int main()"))
+
+    def test_permutation_judge_accepts_only_valid_inversions(self):
+        task = next(t for t in self.tests if t.label == "problem/cses-2214")
+        for data, judge in runner.cases(task, 42, False):
+            if data.split() == ["5", "5"]:
+                self.assertTrue(judge("5 1 2 4 3\n"))
+                self.assertTrue(judge("3 4 1 5 2\n"))
+                self.assertFalse(judge("2 5 3 4 1\n"))
+                self.assertFalse(judge("5 1 2 4 4\n"))
+                self.assertFalse(judge("5 1 2 4 3 0\n"))
+                return
+        self.fail("missing n=5, k=5 fixture")
+
     def test_empty_generator_and_wrong_answer_fail(self):
         task = runner.Test("problem", "toy", [], "")
         # Let the Python interpreter stand in for a compiled program.
