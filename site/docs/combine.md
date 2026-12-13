@@ -1,16 +1,15 @@
 # 组合复制
 
-按名称或缩写搜索，按 <kbd>Enter</kbd> 切换首项。复制的模板可直接放在 <code>solve()</code> 前，同一依赖只保留一份。
+要把多份模板贴到 <code>solve()</code> 前时，按顺序选中它们，再点代码块右上角复制。比如同时选中 2-SAT 和强连通分量时，只保留 2-SAT 自带的强连通分量。
 
 <div id="kit">
   <div id="kit-picked"></div>
   <p id="kit-note" aria-live="polite">正在读取模板…</p>
   <div class="kit-actions">
-    <button id="kit-part" disabled>复制模板</button>
-    <button id="kit-full" disabled>复制完整程序</button>
     <button id="kit-clear" disabled>清空</button>
   </div>
-  <details hidden><summary>预览合并代码</summary><pre><code id="kit-preview"></code></pre></details>
+  <span id="kit-full" class="old-anchor"></span>
+  <div class="language-cpp highlight" id="kit-part" hidden><pre><code id="kit-preview"></code></pre></div>
   <input id="kit-query" type="search" autocomplete="off" placeholder="搜索模板，如 DSU、树剖、01 BFS" aria-label="选择模板">
   <div id="kit-items"></div>
 </div>

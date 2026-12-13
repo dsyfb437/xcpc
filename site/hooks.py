@@ -8,12 +8,16 @@ from pathlib import Path
 import re
 
 from mkdocs.structure.files import File
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import CppLexer
 
 SITE = Path(__file__).resolve().parent
 FRAGMENTS = SITE / ".cache" / "fragments"
 # MkDocs loads hooks by file path, including when launched from another directory.
 sys.path.insert(0, str(SITE))
 try:
+    from paint_hook import ink
     from programs import INCLUDED_BY, complete, fast_multi
 finally:
     sys.path.pop(0)
@@ -23,6 +27,13 @@ COMMON = {
     "using ll = long long;", "using ull = unsigned long long;",
     "using ld = long double;", "using pii = pair<int, int>;",
 }
+
+# Keep the first shortcuts usable without a second request. The order here
+# also determines the defaults when the reader hasn't saved any favorites.
+QUICK = (
+    "dsu", "fenwick", "segment-tree", "affine", "tree-path-sum", "lca",
+    "dijkstra", "modint", "combination", "ntt", "int128", "fast-io",
+)
 
 
 def fragment(source, slug):
@@ -84,11 +95,16 @@ def on_files(files, config, **kwargs):
     source_url = asset(files, config, "source", "json", contents)
     module = files.get_file_from_path("javascripts/combine.js").content_string
     kit_url = asset(files, config, "combine", "js", module)
+    quick = {slug: bodies[slug] for slug in QUICK}
+    lexer, formatter = CppLexer(), HtmlFormatter(nowrap=True)
+    quick_ink = {slug: ink(highlight(bodies[slug], lexer, formatter)) for slug in ("template", *QUICK)}
     script = (
         f"const sourceURL = {json.dumps(source_url)};\n"
         f"const kitURL = {json.dumps(kit_url)};\n"
         f"const catalog = {data};\n"
         f"const cppFrame = {json.dumps(frame)};\n"
+        f"const quickCode = {json.dumps(quick, ensure_ascii=False)};\n"
+        f"const quickInk = {json.dumps(quick_ink)};\n"
         f"const includedBy = {json.dumps(INCLUDED_BY)};\n"
     )
     files.append(File.generated(config, "javascripts/catalog.js", content=script))

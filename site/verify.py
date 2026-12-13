@@ -22,8 +22,28 @@ BLOCK = re.compile(
 
 def blocks(path):
     html = path.read_text(encoding="utf-8")
+    if 'class="copy-full"' in html or 'class="copy-code"' in html:
+        raise ValueError(f"Unexpected second copy control in {path}")
     for key, markup in BLOCK.findall(html):
         yield key, unescape(re.sub("<[^>]*>", "", markup)).rstrip() + "\n"
+
+
+def check_shortcuts(site, js, code):
+    def constant(name):
+        match = re.search(rf"^const {name} = (.+);$", js, re.M)
+        if not match:
+            raise ValueError(f"Missing shortcut data: {name}")
+        return json.loads(match[1])
+
+    quick, frame, ink = constant("quickCode"), constant("cppFrame"), constant("quickInk")
+    if not quick or "template" in quick or set(ink) != {"template", *quick}:
+        raise ValueError("Invalid shortcut list")
+    for key, part in {"template": frame, **quick}.items():
+        if part != code[key]:
+            raise ValueError(f"Shortcut and rendered code disagree for {key}")
+        page = (site / "algo" / key / "index.html").read_text(encoding="utf-8")
+        if f'data-ink="{ink[key]}"' not in page:
+            raise ValueError(f"Shortcut and page highlighting disagree for {key}")
 
 
 def rendered(site):
@@ -60,6 +80,7 @@ def rendered(site):
             raise ValueError(f"Missing reference to {asset.name}")
     if json.loads(index.read_text(encoding="utf-8"))["code"] != code:
         raise ValueError("Combination index and rendered code disagree")
+    check_shortcuts(site, js, code)
     if (site / "fast-multi.cpp").read_text(encoding="utf-8") != fast_multi(code):
         raise ValueError("Fast input download and copied program disagree")
     for key, parents in INCLUDED_BY.items():
@@ -112,10 +133,16 @@ void solve() {{
 def run(site):
     code = rendered(site)
     tests = load_groups(code)
-    print(f"Checking {len(code)} templates in {len(tests)} groups", flush=True)
+    for standard in ("gnu++20", "gnu++17"):
+        print(f"Checking {len(code)} templates in {len(tests)} groups ({standard})", flush=True)
+        check_programs(code, tests, standard)
+    print("Runtime checks passed", flush=True)
+
+
+def check_programs(code, tests, standard):
     with TemporaryDirectory() as folder:
         temp = Path(folder)
-        compiler = [os.environ.get("CXX", "g++"), "-std=gnu++17", "-O2", "-DONLINE_JUDGE",
+        compiler = [os.environ.get("CXX", "g++"), f"-std={standard}", "-O2", "-DONLINE_JUDGE",
                     "-pipe", "-I", str(temp)]
         header = temp / "bits" / "stdc++.h"
         header.parent.mkdir()
@@ -160,7 +187,6 @@ def run(site):
 
         with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
             list(pool.map(check, tests))
-    print("Runtime checks passed", flush=True)
 
 
 if __name__ == "__main__":

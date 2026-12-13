@@ -5,7 +5,7 @@ repo_url: https://github.com/dsyfb437/xcpc
 repo_name: dsyfb437/xcpc
 copyright: Copyright &copy; 2026 dsyfb437
 edit_uri: ''
-site_description: XCPC 竞赛模板册，收录 GNU++17 算法模板和调用示例。
+site_description: XCPC 竞赛模板册，收录 GNU++20、GNU++17 算法模板和调用示例。
 theme:
   name: material
   language: zh
@@ -74,10 +74,11 @@ markdown_extensions:
 - pymdownx.tasklist:
     custom_checkbox: true
 - tables
+not_in_nav: |
+  /combine.md
 nav:
 - 首页:
   - 首页: index.md
-  - 组合复制: combine.md
   - 本地对拍: stress.md
   - 我的收藏: favorites.md
   - 最近浏览: recent.md

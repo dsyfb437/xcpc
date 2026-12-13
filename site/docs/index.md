@@ -1,10 +1,18 @@
 # XCPC 竞赛模板册
 
-使用 **GNU++17**。先[查看提交模板](algo/template.md)或<button class="inline-action" id="copy-frame">复制提交模板</button>，再把算法放到 <code>solve()</code> 前。
-
-按 <kbd>/</kbd> 搜索算法名、缩写或源码。「复制模板」只取算法代码。「复制完整程序」会带上提交框架。多份代码可用[组合复制](combine.md)自动去重。
+按 <kbd>/</kbd> 搜索算法名、缩写或源码，<kbd>Enter</kbd> 打开，<kbd>Ctrl</kbd> + <kbd>Enter</kbd> 复制。
 
 ## 常用模板
+
+<div id="quick">
+  <div id="quick-tabs" role="group" aria-label="切换常用模板"></div>
+  <div class="quick-caption"><a id="quick-title"></a><span id="quick-hint"></span></div>
+  <div class="language-cpp highlight" id="copy-frame"><pre><code></code></pre></div>
+</div>
+
+常用栏优先显示[我的收藏](favorites.md)。点代码块上方的标题查看用法，算法片段放在[提交模板](algo/template.md)的 `solve()` 前。
+
+## 分类速查 {#categories}
 
 - **[基础算法](topics/basics/index.md)**　[整数二分](algo/binary-search.md)、[离散化](algo/discretization.md)、[前缀和 / 差分](algo/prefix-sum.md)、[二维前缀和](algo/grid-sums.md)、[最大子段和](algo/kadane.md)、[归并排序 / 逆序对](algo/merge-sort.md)、[__int128](algo/int128.md)、[上下取整](algo/div.md)
 - **[数据结构](topics/data-structures/index.md)**　[并查集](algo/dsu.md)、[带权并查集](algo/weighted-dsu.md)、[可撤销并查集](algo/rollback-dsu.md)、[树状数组](algo/fenwick.md)、[线段树](algo/segment-tree.md)、[区间乘加与赋值](algo/affine.md)、[ST 表](algo/sparse-table.md)、[主席树](algo/persistent-segtree.md)、[01-Trie](algo/xor-trie.md)、[线段树分治](algo/time-connectivity.md)
@@ -24,4 +32,4 @@
 - [树剖与线段树](algo/tree-path-sum.md) 已处理剖分序和区间下标的转换，点编号从 1 开始。
 - 求区间第 k 小时，[离散化](algo/discretization.md) 返回的排名从 1 开始，传入[主席树](algo/persistent-segtree.md)前减 1。
 - [平面最远点对](algo/diameter.md) 返回距离平方，可配合 [128 位读写](algo/int128.md) 输出。
-- [快读快写](algo/fast-io.md) 的完整程序已用同一读入器处理多测。也可以直接<a href="fast-multi.cpp" download>下载快读多测框架</a>。
+- [快读快写](algo/fast-io.md) 处理多测时，组数也要用 `in.read(T)` 读入。可以直接<a href="fast-multi.cpp" download>下载快读多测框架</a>。

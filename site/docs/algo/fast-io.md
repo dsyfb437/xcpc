@@ -4,7 +4,7 @@
 
 ## 模板代码 {#implementation}
 
-<div class="tools" data-key="fast-io"><button class="copy-code">复制模板</button><button class="copy-full">复制完整程序</button><button class="bookmark" aria-pressed="false">收藏</button></div>
+<div class="tools" data-key="fast-io"><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "13-optimization/01-fast-io.hpp"
@@ -14,7 +14,7 @@
 
 ## 调用方式 {#note-0}
 
-<div><code class="sample">// 只复制模板时需在 solve 前声明，完整程序已包含这两行
+<div><code class="sample">// 在 solve 前声明
 FastInput in;
 FastOutput out;
 
@@ -25,7 +25,7 @@ out.write(x);</code></div>
 
 ## 使用提示 {#note-1}
 
-<div class="notes tip">「复制完整程序」会在全局建好 in、out，多测也用 in.read(T)。只复制片段时请自行声明对象。</div>
+<div class="notes tip">开启多测后，把 main() 里的 cin &gt;&gt; T; 改成 in.read(T);，避免混用两种读入方式。</div>
 
 ## 注意事项 {#note-2}
 

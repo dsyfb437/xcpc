@@ -1,5 +1,5 @@
 // Loaded only on the combination page. One shared source index serves search and copy.
-export function mountKit(panel, {list, url, read, save, includedBy, copy, completeCode, norm, resetNotice, loadSources}) {
+export function mountKit(panel, {list, url, read, save, includedBy, bindCopy, norm, loadSources}) {
   const byKey = new Map(list.filter(x => x.slug !== 'template').map(x => [x.slug, x]));
   const active = new Set(read('parts').filter(key => byKey.has(key)));
   const add = location.hash.slice(1);
@@ -10,9 +10,11 @@ export function mountKit(panel, {list, url, read, save, includedBy, copy, comple
 
   const get = id => panel.querySelector('#kit-' + id);
   const search = get('query'), chosen = get('picked'), items = get('items');
-  const clear = get('clear'), part = get('part'), full = get('full');
+  const clear = get('clear');
   const summary = get('note'), preview = get('preview');
-  let sources, code = '';
+  const part = bindCopy(preview, () => null);
+  part.disabled = true;
+  let sources;
 
   function button(label, handler, description) {
     const b = document.createElement('button');
@@ -63,8 +65,6 @@ export function mountKit(panel, {list, url, read, save, includedBy, copy, comple
   }
 
   function update() {
-    resetNotice(part);
-    resetNotice(full);
     const keys = [...active], actual = [], notes = [];
     const saved = save('parts', keys);
     chosen.replaceChildren();
@@ -84,11 +84,11 @@ export function mountKit(panel, {list, url, read, save, includedBy, copy, comple
     drawChoices();
     if (!sources) return;
 
-    code = actual.map(k => sources[k]).join('\n');
+    const code = actual.map(k => sources[k]).join('\n');
     preview.textContent = code;
-    preview.closest('details').hidden = !code;
-    part.disabled = full.disabled = !code;
-    if (active.has('fast-io')) notes.push('完整程序已声明 in 与 out，多测用 in.read(T)');
+    preview.closest('.highlight').hidden = !code;
+    part.disabled = !code;
+    if (active.has('fast-io')) notes.push('请声明 FastInput in 和 FastOutput out，多测用 in.read(T)');
     if (!saved) notes.push('浏览器未允许保存选择，离开页面会清空');
     const count = code ? '合并后 ' + actual.length + ' 份，共 ' + code.trimEnd().split('\n').length + ' 行'
                        : '在下方选择模板，按选择顺序拼接';
@@ -96,8 +96,6 @@ export function mountKit(panel, {list, url, read, save, includedBy, copy, comple
   }
 
   clear.onclick = () => { active.clear(); search.value = ''; update(); search.focus(); };
-  part.onclick = () => copy(code, part);
-  full.onclick = () => copy(completeCode(code, active.has('fast-io')), full);
   search.oninput = () => { drawChoices(); items.scrollTop = 0; };
   search.onkeydown = e => {
     if (e.isComposing) return;

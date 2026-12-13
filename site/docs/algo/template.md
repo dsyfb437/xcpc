@@ -1,6 +1,6 @@
 # 提交模板
 
-<div class="tools" data-key="template"><button class="copy-code">复制提交模板</button><button class="bookmark" aria-pressed="false">收藏</button></div>
+<div class="tools" data-key="template"><button class="bookmark" aria-pressed="false">收藏</button></div>
 
 ~~~~cpp
 --8<-- "01-basics/00-template.cpp"

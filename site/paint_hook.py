@@ -17,8 +17,7 @@ def units(text):
     return len(text.encode("utf-16-le")) // 2
 
 
-def compact(match):
-    markup = match[2]
+def ink(markup):
     cursor = 0
     runs = []
     for token in TOKEN.finditer(markup):
@@ -28,7 +27,12 @@ def compact(match):
         length = units(unescape(token[2]))
         runs.append(f"{gap},{length},{token[1]}")
         cursor = token.end()
-    opening = match[1][:-1] + ' data-ink="' + " ".join(runs) + '">'
+    return " ".join(runs)
+
+
+def compact(match):
+    markup = match[2]
+    opening = match[1][:-1] + ' data-ink="' + ink(markup) + '">'
     return opening + escape(plain(markup), quote=False) + match[3]
 
 
