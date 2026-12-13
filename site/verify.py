@@ -197,6 +197,9 @@ def main():
     mode.add_argument(
         "--sanitize", action="store_true", help="enable ASan, UBSan and libstdc++ assertions"
     )
+    mode.add_argument(
+        "--debug-stl", action="store_true", help="check iterator and container usage with libstdc++"
+    )
     args = parser.parse_args()
     # Preserve the original no-argument post-build check.
     if len(sys.argv) == 1:
@@ -257,6 +260,7 @@ def main():
         case=args.case,
         timeout=args.timeout,
         sanitize=args.sanitize,
+        debug_stl=args.debug_stl,
         coverage=args.coverage,
         standalone=args.standalone,
         cxx=os.getenv("CXX", "g++"),

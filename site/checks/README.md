@@ -49,10 +49,13 @@ python3 -m unittest checks.test_runner
 python3 verify.py --suite local --standalone --std both --seed 1212437 --seed 42
 python3 verify.py --coverage --std 20 --timeout 240 --report .cache/lines.json
 python3 verify.py --sanitize --std 20 --timeout 240
+python3 verify.py --debug-stl --std 20 --timeout 240
 uv run --locked --group stress python verify.py --suite all --std both --standalone --report .cache/all.json
 ```
 
 `--standalone` 会把每个片段单独放入提交模板，防止组内其他模板恰好补上缺失定义。`--coverage` 用 gcov 核对每组声明的模板是否有执行记录，行号从展示片段的第一行起算。提交入口、PBDS 和哈希表别名、编译指令由实际调用单独验证。行覆盖率不能代替分支和答案检查。`--sanitize` 开启 ASan、UBSan 和 libstdc++ 断言。
+
+`--debug-stl` 使用 libstdc++ 的 `_GLIBCXX_DEBUG` 检查失效迭代器、越界和算法前置条件。建议用于离线小数据。PBDS 在此模式下反复两两比较键，`basic/io` 会把 10,000 个键分成 80 组，每组 125 个。常规测试、行覆盖和 ASan、UBSan 检查仍在一棵树里插入全部键，官方题始终使用原始数据规模。
 
 首次跑 `library` 需要 Git 和网络，完整题库的生成数据建议预留 15 GiB。可用 `--repo 路径` 或 `XCPC_LC_REPO` 指向包含[固定提交](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3)的本地 Git 仓库。脚本从提交导出文件，在 `$XDG_CACHE_HOME/xcpc/lc/`（默认 `~/.cache/xcpc/lc/`）中生成。复用数据仍会核对哈希。缺失题目、生成失败、哈希不符、超时或任一判题失败都会令命令失败。CI 按题目分片，`--suite library --shard 1 4` 可复跑第一片。
 

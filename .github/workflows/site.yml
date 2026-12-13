@@ -51,6 +51,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 site/verify.py --sanitize --std 20 --timeout 240
+      - name: 检查迭代器和容器用法
+        run: python3 site/verify.py --debug-stl --std 20 --timeout 240
 
   library:
     name: Library Checker ${{ matrix.part }}/4

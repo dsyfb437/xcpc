@@ -261,6 +261,8 @@ def compiler(temp, standard, options):
     ]
     if options.coverage:
         flags += ["-O0", "--coverage"]
+    elif options.debug_stl:
+        flags += ["-O1", "-D_GLIBCXX_DEBUG"]
     elif options.sanitize:
         flags += [
             "-O1",

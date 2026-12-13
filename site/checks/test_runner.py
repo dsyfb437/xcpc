@@ -125,6 +125,7 @@ class VerifierTests(TestCase):
 
         self.assertEqual(inspect(), (0, "passed=1"))
         self.assertIn("stale", inspect("new")[1])
+        self.assertIn("stale", inspect("old", debug_stl=True)[1])
         self.assertIn("unverified", inspect(std="17")[1])
         report["settings"]["case"] = "example_00.in"
         self.assertIn("stale", inspect()[1])

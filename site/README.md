@@ -30,4 +30,4 @@
 
 在 `site/` 下运行 `python3 verify.py dsu --list -v` 查看并查集关联的测试和例题，运行 `python3 verify.py dsu --std both` 从源码做离线检查。新增模板、复现失败输入和运行完整题库的命令见[验证模板](checks/README.md)。
 
-GitHub Actions 构建时，`hooks.py` 从真实网页提取代码，核对常用区、独立页、章节页、源码索引、下载文件和完整程序摘要，再用 GNU++20 与 GNU++17 分别编译并运行。离线测试、压力测试、覆盖检查、内存与未定义行为检查、Library Checker 全部通过后，主分支才会更新 GitHub Pages。用例和运行记录不会打包到网站。
+GitHub Actions 构建时，`hooks.py` 从真实网页提取代码，核对常用区、独立页、章节页、源码索引、下载文件和完整程序摘要，再用 GNU++20 与 GNU++17 分别编译并运行。离线测试、压力测试、覆盖检查、内存与未定义行为检查、迭代器检查、Library Checker 全部通过后，主分支才会更新 GitHub Pages。用例和运行记录不会打包到网站。
