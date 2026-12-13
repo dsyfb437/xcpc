@@ -269,12 +269,13 @@ def compiler(temp, standard, options):
         ]
     else:
         flags += ["-O2"]
-    header = temp / "bits/stdc++.h"
-    header.parent.mkdir()
-    header.write_text("#include_next <bits/stdc++.h>\n", encoding="utf-8")
-    subprocess.run(
-        [*flags, "-x", "c++-header", header, "-o", str(header) + ".gch"], check=True, timeout=180
-    )
+    # Only the precompiled file goes on the bits/ lookup path. If GCC rejects
+    # it, the ordinary include still resolves to the real standard header.
+    header = temp / "precompile.hpp"
+    header.write_text("#include <bits/stdc++.h>\n", encoding="utf-8")
+    pch = temp / "bits/stdc++.h.gch"
+    pch.parent.mkdir()
+    subprocess.run([*flags, "-x", "c++-header", header, "-o", pch], check=True, timeout=180)
     return flags
 
 
