@@ -29,7 +29,9 @@ let codeObserver;
     link.rel='prefetch';link.href=url(path);
     link.onload=()=>link.remove();
     link.onerror=()=>{link.remove();warmed.delete(path)};
-    warmed.add(path);document.head.append(link);
+    // Material replaces the head on each instant navigation. Keep pending
+    // requests outside it so switching chapters doesn't cancel them.
+    warmed.add(path);document.body.append(link);
   }
   const shortNames={
     'segment-tree':'线段树',affine:'区间乘加赋值','tree-path-sum':'树剖 + 线段树',
@@ -242,7 +244,7 @@ let codeObserver;
         if(!quick.isConnected||location.pathname!==path)return;
         const choices=new Set([...saved(),...recent(),...hot]);
         for(const item of [...choices].slice(0,2))prefetch(item.file);
-      },300);
+      },80);
     }else if(path.startsWith(base.pathname+'topics/')){
       const links=[...article.querySelectorAll('li a')].map(a=>files.get(a.pathname.slice(base.pathname.length))).filter(Boolean);
       const choices=[...new Set([...saved(),...recent(),...hot,...links])].filter(item=>links.includes(item));
