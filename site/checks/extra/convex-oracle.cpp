@@ -7,6 +7,13 @@ auto area2 = [&](vector<HpiPoint> p) {
         z += cp(p[i] - p[0], p[i + 1] - p[0]);
     return z;
 };
+// 0 <= y <= 1e-13 (x - x0). At x0 = bound the intersection is a single point.
+vector<HalfPlane> wedge = {{{0, 0}, {1, 0}}, {{1000, 0}, {-1, -1e-13L}}};
+assert(half_plane_intersection(wedge, 1000).empty());
+wedge.back().point.x = 0;
+auto triangle = half_plane_intersection(wedge, 1000, 1e-16L);
+assert(triangle.size() == 3 && abs(area2(triangle) - 1e-7L) < 1e-10L);
+
 for (int it = 0; it < 11500; it++) {
     int n = pick(0, 12);
     ld b = pick(1, 20), dx = pick(-5, 5), dy = pick(-5, 5);
@@ -83,6 +90,17 @@ for (int it = 0; it < 11500; it++) {
     }
 }
 assert(!linear_program_2d({{0, 0, -1}}, 1, 1, 1, 3));
+// Translating a short diameter can round its midpoint towards one endpoint.
+for (ld x : {0.L, 1e6L}) {
+    vector<MecPoint> p = {{x, 0}, {x + .3L, 0}, {x + .15L, 0}, {x, 0}, {x + .3L, 0}};
+    for (int seed = 0; seed < 8; seed++) {
+        auto c = minimum_enclosing_circle(p, seed);
+        assert(abs(c.center.x - (x + .15L)) < 1e-9L && abs(c.center.y) < 1e-9L);
+        assert(abs(c.radius2 - .0225L) < 1e-9L);
+        for (auto q : p)
+            assert((q - c.center).norm2() <= c.radius2 + 1e-9L);
+    }
+}
 for (int it = 0; it < 5700; it++) {
     int n = pick(0, 10);
     vector<MecPoint> p;

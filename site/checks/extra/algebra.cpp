@@ -87,6 +87,14 @@ for (int it = 0; it < 700; it++) {
         assert(basis.max_xor() == *max_element(vals.begin(), vals.end()));
     }
 }
+// x+y+z = 5 with a redundant lower bound. Phase I has a tie, then phase II
+// must move the remaining two units to the most valuable variable.
+auto tied = linear_program({{-1, -1, -1}, {1, 1, 1}, {-2, -2, -2},
+                            {-1, 0, 0}, {0, -1, 0}, {0, 0, -1}},
+                           {-5, 5, -10, -1, -1, -1}, {1, 2, 3});
+assert(tied.status == LinearProgramResult::optimal && abs(tied.value - 12) < 1e-9L);
+assert(tied.x.size() == 3 && abs(tied.x[0] - 1) < 1e-9L &&
+       abs(tied.x[1] - 1) < 1e-9L && abs(tied.x[2] - 3) < 1e-9L);
 for (int it = 0; it < 8500; it++) {
     using R = LinearProgramResult;
     vector<vector<ld>> a = {{-1, 0}, {0, -1}};

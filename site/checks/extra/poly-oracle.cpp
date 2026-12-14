@@ -4,6 +4,8 @@ assert(fps_inverse({1}, 0).empty());
 assert(fps_log({1}, 0).empty());
 assert(fps_exp({}, 0).empty());
 assert(fps_log({1}, 1) == V{0});
+// The last coefficient of the root is free modulo x^5 and must be padded with zero.
+assert(fps_sqrt({0, 0, 4, 12, 9}, 5) == V({0, 2, 3, 0, 0}));
 const int M = 998244353;
 auto norm = [&](ll x) { return int((x % M + M) % M); };
 auto make = [&](int n) {
@@ -57,11 +59,13 @@ for (int it = 0; it < 235; it++) {
     if (n && it % 2)
         w[0] = w.back();
     auto vals = multipoint_eval(a, w);
+    assert(vals.size() == w.size());
     for (int i = 0; i < n; i++)
         assert(vals[i] == eval(a, w[i]));
     for (int q : {0, 1, M - 1, pick(2, M - 2)}) {
         int z = it % 4 == 0 ? 0 : pick(1, M - 1);
         auto got = chirp_z(a, z, q, n);
+        assert(int(got.size()) == n);
         for (int j = 0; j < n; j++) {
             assert(got[j] == eval(a, z));
             z = 1LL * z * q % M;
@@ -89,8 +93,10 @@ for (int it = 0; it < 235; it++) {
         one[0] = 1;
     V f = make(max(1, pick(1, n + 1)));
     f[0] = 1;
-    assert(mul(f, fps_inverse(f, n), n) == one);
+    auto inverse = fps_inverse(f, n);
+    assert(inverse.size() == one.size() && mul(f, inverse, n) == one);
     auto log = fps_log(f, n);
+    assert(int(log.size()) == n);
     auto exp = fps_exp(log, n);
     f.resize(n);
     assert(exp == f);
@@ -98,6 +104,7 @@ for (int it = 0; it < 235; it++) {
     if (n)
         t[0] = 0;
     auto sc = fps_sin_cos(t, n);
+    assert(sc.first.size() == t.size() && sc.second.size() == t.size());
     auto s2 = mul(sc.first, sc.first, n), c2 = mul(sc.second, sc.second, n);
     for (int i = 0; i < n; i++) {
         assert(norm(s2[i] + c2[i]) == one[i]);
@@ -114,7 +121,7 @@ for (int it = 0; it < 235; it++) {
     fill(h.begin(), h.begin() + lead, 0);
     auto sq = mul(h, h, n);
     auto root = fps_sqrt(sq, n);
-    assert(root && mul(*root, *root, n) == sq);
+    assert(root && root->size() == sq.size() && mul(*root, *root, n) == sq);
     if (n) {
         int d = pick(0, n - 1);
         V impossible(n);
@@ -153,6 +160,7 @@ for (int it = 0; it < 235; it++) {
     if (n >= 2) {
         t[1] = pick(1, M - 1);
         auto rev = fps_revert(t, n);
+        assert(rev.size() == t.size());
         V id(n);
         id[1] = 1;
         assert(fps_compose(t, rev, n) == id && fps_compose(rev, t, n) == id);
@@ -170,7 +178,7 @@ for (int it = 0; it < 235; it++) {
         prod[0] = norm(prod[0] - 1);
         return make_pair(prod, f);
     });
-    assert(mul(f, newton, n) == one);
+    assert(newton.size() == one.size() && mul(f, newton, n) == one);
     int cnt = 1 << pick(0, 6);
     auto u = make(cnt), v = make(cnt);
     for (auto op : {FwtOp::or_op, FwtOp::xor_op, FwtOp::and_op}) {

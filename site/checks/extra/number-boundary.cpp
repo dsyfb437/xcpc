@@ -193,6 +193,19 @@ for (int i = 0; i < 15000; ++i) {
 }
 assert(!pell_minimum(0) && !pell_minimum(1) && !pell_minimum(661));
 assert((pell_minimum(61) == make_pair(1766319049ULL, 226153980ULL)));
+// For D = k^2 + 1, the least solution (2k^2 + 1, 2k) crosses uint64_t here.
+for (ull k : {3'037'000'499ULL, 3'037'000'500ULL}) {
+    ull d = k * k;
+    assert(pell_minimum(d - 1) == make_pair(k, 1ULL));
+    assert(!pell_minimum(d));
+    auto answer = pell_minimum(d + 1);
+    U x = 2 * U(d) + 1;
+    if (x <= ULLONG_MAX)
+        assert(answer == make_pair(ull(x), 2 * k));
+    else
+        assert(!answer);
+}
+assert(pell_minimum(ULLONG_MAX) == make_pair(1ULL << 32, 1ULL));
 using M = ModInt<2147483647>;
 for (ll u : B)
     for (ll v : B) {
