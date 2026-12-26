@@ -222,7 +222,8 @@ src/
 │   │   ├── 07-dividing-tree.hpp           # 划分树
 │   │   ├── 08-kinetic-tournament.hpp      # Kinetic Tournament Tree
 │   │   ├── 09-affine.hpp                  # 区间仿射变换线段树
-│   │   └── 10-time-connectivity.hpp       # 线段树分治与离线动态连通性
+│   │   ├── 10-time-connectivity.hpp       # 线段树分治与离线动态连通性
+│   │   └── 11-generic-segtree.hpp         # 泛型线段树（单点修改、区间查询、树上二分）
 │   ├── 03-balanced-tree/  # 平衡树（12）
 │   │   ├── 01-splay.hpp                   # Splay
 │   │   ├── 02-treap.hpp                   # Treap

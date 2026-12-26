@@ -126,6 +126,7 @@ nav:
     - 划分树（静态区间第 k 小）: algo/dividing-tree.md
     - 动态锦标赛树（随时间变化的最大直线值）: algo/kinetic-tournament.md
     - 懒标记线段树（区间乘、加、赋值、求和）: algo/affine.md
+    - 泛型线段树（单点修改、区间查询、树上二分）: algo/generic-segtree.md
     - 线段树分治与离线动态连通性: algo/time-connectivity.md
   - 平衡树:
     - Splay 有序多重集: algo/splay.md

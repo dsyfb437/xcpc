@@ -12,6 +12,8 @@
 
 粘贴到[提交模板](template.md)的 <code>solve()</code> 前。用到的类型别名有 <code>ll</code>。
 
+需要单点赋值、自定义合并或树上二分时，使用[泛型线段树](generic-segtree.md)。
+
 ## 调用示例 {#note-0}
 
 <div><code class="sample">SegTree seg(n);

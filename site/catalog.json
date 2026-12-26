@@ -308,5 +308,6 @@
   ["xor-trie", "可删除 01-Trie", "数据结构", "二进制字典树 异或最值 多重集", "08-data-structures/01-basic/13-xor-trie.hpp", "7a301a36f9e3750752c8a1b50c7d29ba0c6977459d3c91feae13988efdede3c5"],
   ["xor-gauss", "异或高斯消元", "数学", "异或方程组 GF(2) bitset 求秩", "05-number-theory/06-linear-algebra/08-xor-gauss.hpp", "942395c7e6e5f028b913ff92b18a798ace381845fe57533b7f16aea9ff87a1c1"],
   ["polygon", "多边形面积与点包含", "计算几何", "鞋带公式 点在多边形内 射线法 边界", "06-geometry/17-polygon.hpp", "55aaf3f80f96abd932f5d7b5d118b7a67fcfdf0cb7be4a1dfff328624e1fa400"],
+  ["generic-segtree", "泛型线段树（单点修改、区间查询、树上二分）", "数据结构", "segtree find_first Info 区间最值 前缀二分 2300C", "08-data-structures/02-segment-tree/11-generic-segtree.hpp", "12e8a689547b709454128e0607c39d091187bae72d440685d45b2176a070a32d"],
   ["time-connectivity", "线段树分治与离线动态连通性", "数据结构", "时间线段树 可撤销并查集 删边 加边 动态连通 离线删边", "08-data-structures/02-segment-tree/10-time-connectivity.hpp", "5fd79babfc460fde1adb5eb6aba654555dacb3f49ceacde86131334d70614837"]
 ]

@@ -180,6 +180,14 @@
 --8<-- "08-data-structures/02-segment-tree/09-affine.hpp"
 ~~~~
 
+### 泛型线段树（单点修改、区间查询、树上二分） {#generic-segtree}
+
+<div class="tools" data-key="generic-segtree"><a href="../algo/generic-segtree/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
+
+~~~~cpp
+--8<-- "08-data-structures/02-segment-tree/11-generic-segtree.hpp"
+~~~~
+
 ### 线段树分治与离线动态连通性 {#time-connectivity}
 
 <div class="tools" data-key="time-connectivity"><a href="../algo/time-connectivity/">用法与说明</a><button class="bookmark" aria-pressed="false">收藏</button></div>
